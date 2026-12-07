@@ -1,0 +1,376 @@
+/* 색과 간격은 여기서 한 번에 바꿉니다. 콘셉트가 정해지면 이 값부터 수정합니다. */
+:root {
+  --color-bg: #ffffff;
+  --color-bg-alt: #f1efea;
+  --color-ink: #1a1a1a;
+  --color-ink-soft: #555555;
+  --color-accent: #b34700;
+  --color-dark: #1a1a1a;
+  --color-on-dark: #f5f3ee;
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-l: 32px;
+  --space-xl: 64px;
+  --sidebar-width: 220px;
+  --font: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: keep-all;
+  color: var(--color-ink);
+  background: var(--color-bg);
+}
+
+h1, h2, h3, p, ul, dl, dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+/* 초점 표시 */
+a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-m);
+  top: -100px;
+  padding: var(--space-s) var(--space-m);
+  background: var(--color-dark);
+  color: var(--color-on-dark);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: var(--space-m);
+}
+
+/* S01 헤더 (좁은 화면: 위쪽에 고정) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-m);
+  padding: var(--space-s) var(--space-m);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-bg-alt);
+}
+
+.site-header__name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header__en {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--color-ink-soft);
+}
+
+.site-nav__list {
+  display: flex;
+  gap: var(--space-s);
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-s);
+  text-decoration: none;
+  color: var(--color-ink-soft);
+}
+
+.site-nav__link.is-active {
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* 공통 섹션 */
+.section {
+  padding: var(--space-xl) var(--space-m);
+  scroll-margin-top: 112px;
+}
+
+.section__title {
+  font-size: clamp(48px, 14vw, 160px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-l);
+}
+
+.section__note {
+  color: var(--color-ink-soft);
+  margin-bottom: var(--space-l);
+}
+
+/* S02 첫 화면 */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-l);
+}
+
+.hero__label {
+  font-size: 14px;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.hero__title {
+  font-size: clamp(64px, 18vw, 220px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.hero__lead {
+  font-size: 20px;
+  max-width: 32em;
+}
+
+.hero__photo {
+  width: 160px;
+  aspect-ratio: 3 / 4;
+  background: var(--color-bg-alt);
+  border: 1px dashed var(--color-ink-soft);
+}
+
+/* S03 작업물 */
+.section--works {
+  background: var(--color-bg-alt);
+}
+
+.works {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.works__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.works__thumb {
+  aspect-ratio: 4 / 5;
+  background: #dedad2;
+}
+
+.works__name {
+  font-size: 20px;
+}
+
+.works__desc {
+  color: var(--color-ink-soft);
+}
+
+/* S04 소개 */
+.split {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.split__lead {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.split__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.keywords__item {
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--color-ink);
+  border-radius: 999px;
+}
+
+/* S05 이력 (어두운 배경으로 섹션 전환) */
+.section--career {
+  background: var(--color-dark);
+  color: var(--color-on-dark);
+}
+
+.career {
+  display: flex;
+  flex-direction: column;
+}
+
+.career__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-m) 0;
+  border-top: 1px solid #444444;
+}
+
+.career__term {
+  font-weight: 700;
+}
+
+/* S06 연락처 */
+.contact__mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(18px, 3.2vw, 40px);
+  color: var(--color-accent);
+  overflow-wrap: anywhere;
+}
+
+.site-footer {
+  padding: var(--space-l) var(--space-m);
+  font-size: 14px;
+  color: var(--color-ink-soft);
+}
+
+/* 스크롤하면 나타나는 효과: 스크립트가 켜져 있을 때만 숨겼다가 보여 줌 */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* 브레이크포인트 1개: 960px 이상에서 왼쪽 고정 목차 */
+@media (min-width: 960px) {
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-width);
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: var(--space-l);
+    padding: var(--space-l) var(--space-m);
+    border-bottom: 0;
+    border-right: 1px solid var(--color-bg-alt);
+  }
+
+  .site-header__name {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .site-nav__list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  main,
+  .site-footer {
+    margin-left: var(--sidebar-width);
+  }
+
+  .section {
+    padding: var(--space-xl) var(--space-xl);
+    scroll-margin-top: 0;
+  }
+
+  .hero {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .hero__inner {
+    flex: 1 1 360px;
+  }
+
+  .hero__photo {
+    width: 240px;
+    flex-shrink: 0;
+  }
+
+  .works {
+    flex-direction: row;
+  }
+
+  .works__item {
+    flex: 1;
+  }
+
+  .split {
+    flex-direction: row;
+  }
+
+  .split__lead,
+  .split__body {
+    flex: 1;
+  }
+
+  .career__row {
+    flex-direction: row;
+  }
+
+  .career__term {
+    flex: 0 0 120px;
+  }
+}
