@@ -1,0 +1,231 @@
+/* HEEJU DIARY 시안(12/9): 희주 최종 SVG 2개(표지, About me)를 그대로 쓰고 움직임만 더함 */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --color-bg: #e6e6e4;          /* 바탕: 라이트 그레이(희주 결정) */
+  --color-text: #1b2330;
+  --color-navy: #1f3a5f;
+  --color-card: #dce4f2;        /* 팝업 카드(희주 디자인) */
+  --color-focus: #e8742f;
+  --font-serif-en: "Cormorant Garamond", "Noto Serif KR", serif;
+  --font-serif-ko: "Noto Serif KR", serif;
+}
+
+html, body { margin: 0; }
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-serif-ko);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* 스크롤 길이 동안 무대는 화면에 고정(바탕은 그대로) */
+.track { height: 420svh; }
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* 무대 안은 SVG와 같은 1440×1024 좌표. 화면 크기에 맞춰 통째로 비율 유지 축소/확대(script.js) */
+.scene {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 1024px;
+  transform-origin: 0 0;
+  transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(var(--s, 1));
+  perspective: 2600px;
+  perspective-origin: 720px 512px;
+}
+
+.layer, .art { position: absolute; left: 0; top: 0; width: 1440px; height: 1024px; }
+.art { display: block; overflow: visible; }
+
+/* 각 SVG의 회색 바탕 판은 숨김(바탕은 body 색) */
+[id$="-background"] { display: none; }
+
+/* 1) 아래 장: 제본선(표지 윗변 y=512) 아래만 보임. 위쪽은 넘어간 표지 뒷면이 같은 그림을 보여 줌 */
+.layer--base { clip-path: inset(512px 0 0 0); }
+/* 인덱스 탭은 표지가 열리면서 나타남(덮인 표지에는 탭이 없는 희주 디자인) */
+#ab-index-tabs-back, #ab-index-tabs-front { opacity: var(--tabs, 0); }
+
+/* 2) 덮인 책의 두께: 그림자·뒤표지·속지 단면만 남김 */
+.layer--under #cu-front-cover,
+.layer--under #cu-gold-stars,
+.layer--under #cu-scorpius,
+.layer--under #cu-title { display: none; }
+.layer--under { opacity: var(--under, 1); }
+
+/* 3) 앞표지 한 장: 위 변을 축으로 회전 */
+.leaf {
+  position: absolute;
+  left: 0;
+  top: 512px;
+  width: 1440px;
+  height: 474px;
+  transform-origin: 50% 0;
+  transform: rotateX(var(--angle, 0deg));
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.face--front .art { top: -512px; }
+.face--back { transform: rotateX(180deg); }
+.face--back .art { top: -38px; }
+/* 앞표지 면에는 표지 판만(그림자·속지는 2번 층) */
+.face--front #cf-shadow,
+.face--front #cf-back-cover,
+.face--front #cf-page-block,
+.face--front path[stroke="#cdc4af"] { display: none; }
+/* 넘어가는 동안 빛이 비스듬해지며 어두워짐 */
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0a1022;
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+.face--front::after { clip-path: inset(0 384px 27px 384px round 0 0 16px 16px); }
+.face--back::after { clip-path: inset(0 384px 0 384px); opacity: var(--shade-back, 0); }
+
+/* 표지 별: 크리스마스 트리 불빛처럼 제각각 반짝임(script.js가 별마다 빠르기·시작 시점을 다르게 줌) */
+#cf-gold-stars, #cf-scorpius-stars { filter: drop-shadow(0 0 2.5px rgba(255, 214, 128, 0.75)); }
+.tw { animation: twinkle var(--dur, 2.4s) ease-in-out var(--del, 0s) infinite; }
+.tw--big {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: twinkle-big;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+@keyframes twinkle-big {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  45% { opacity: 0.45; transform: scale(0.72); }
+  55% { opacity: 1; transform: scale(1.18); }
+}
+
+/* 큰 사진: 아래 가운데를 축으로 흔들흔들(두 장에 나뉜 사진이 같이 움직임) */
+#ab-photo-main, #ab-photo-main-shadow, #ak-photo-main, #ak-photo-main-shadow {
+  transform-box: view-box;
+  transform-origin: 845px 1010px;
+  animation: sway 3.4s ease-in-out infinite alternate;
+}
+.is-photo-hover #ab-photo-main, .is-photo-hover #ak-photo-main { animation-duration: 1.2s; }
+@keyframes sway {
+  from { transform: rotate(-1.6deg); }
+  to { transform: rotate(1.6deg); }
+}
+
+/* 펼친 뒤 글자가 아래에서 위로 올라옴(script.js가 --rise 0→1) */
+.rise {
+  transform: translateY(calc((1 - var(--rise, 1)) * 46px));
+  opacity: var(--rise, 1);
+}
+
+/* 사진 누르는 자리 */
+.photo-hit {
+  position: absolute;
+  left: 640px;
+  top: 250px;
+  width: 384px;
+  height: 718px;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  cursor: pointer;
+}
+.photo-hit:focus-visible { outline: 6px solid var(--color-focus); outline-offset: 4px; }
+
+.scroll-hint {
+  position: absolute;
+  left: 50%;
+  top: 24svh;                  /* 덮인 책 위 빈자리 */
+  margin: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-serif-en);
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #4a4f57;              /* 바탕 위 6.9:1 */
+  transition: opacity 0.3s;
+}
+
+/* 이력 팝업(희주 디자인): 뒤 화면 흐림 + 연한 하늘색 둥근 카드, 왼쪽 위 About Me */
+.career {
+  width: min(580px, 92vw);
+  height: min(808px, 88svh);
+  padding: 64px 46px 48px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--color-card);
+  color: var(--color-text);
+  overflow: auto;
+  box-shadow: 0 20px 60px rgba(20, 24, 32, 0.25);
+}
+.career::backdrop {
+  background: rgba(70, 72, 70, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+/* 뿅: 작게 시작해 살짝 튀어 오름 */
+.career[open] { animation: pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+.career[open]::backdrop { animation: fade 0.3s ease both; }
+@keyframes pop {
+  from { opacity: 0; transform: translateY(60px) scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade { from { opacity: 0; } }
+
+.career__title {
+  margin: 0 0 32px;
+  font-family: var(--font-serif-en);
+  font-weight: 500;
+  font-size: 1.5rem;
+}
+.career__close {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.career__close:hover { background: rgba(31, 58, 95, 0.08); }
+.career__close:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.career__list { margin: 0; display: flex; flex-direction: column; gap: 20px; }
+.career__row { display: flex; flex-direction: column; gap: 4px; }
+.career__list dt { font-weight: 700; font-size: 0.9375rem; color: var(--color-navy); }
+.career__list dd { margin: 0; font-size: 1rem; line-height: 1.6; }
+.career__list .todo { color: #4a5568; }  /* 카드 위 5.9:1 */
+.career__list a { color: var(--color-navy); }
+.career__list a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+/* 움직임 줄이기: 반짝임·흔들림 끔, 표지는 회전 대신 서서히 사라짐, 글자는 제자리 */
+@media (prefers-reduced-motion: reduce) {
+  .tw, .tw--big, #ab-photo-main, #ab-photo-main-shadow, #ak-photo-main, #ak-photo-main-shadow { animation: none; }
+  .rise { transform: none; }
+  .career[open], .career[open]::backdrop { animation: none; }
+}
