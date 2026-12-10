@@ -70,8 +70,22 @@
     hint.style.opacity = p > 0.02 ? "0" : "1";
   }
 
-  // 4) 사진 누르면 이력 팝업이 뿅. Esc·닫기·바깥 누르면 닫히고 초점은 사진으로 돌아감
-  hit.addEventListener("click", () => dialog.showModal());
+  // 4) 팝업 규칙(12/10 희주): 팝업이 떠 있는 동안 뒤 다이어리는 펼친 장 그대로 멈춤.
+  //    페이지 스크롤을 잠가 장이 넘어가지 않게 하고, 닫으면 잠금을 풀어 같은 장에서 이어짐.
+  //    앞으로 추가할 작업 상세 팝업도 openPopup()으로 열면 같은 규칙이 적용됨.
+  const root = document.documentElement;
+  function openPopup(d) {
+    root.classList.add("is-popup-open");
+    d.showModal();
+  }
+  document.querySelectorAll("dialog").forEach((d) => {
+    d.addEventListener("close", () => {
+      if (!document.querySelector("dialog[open]")) root.classList.remove("is-popup-open");
+    });
+  });
+
+  // 사진 누르면 이력 팝업이 뿅. Esc·닫기·바깥 누르면 닫히고 초점은 사진으로 돌아감
+  hit.addEventListener("click", () => openPopup(dialog));
   hit.addEventListener("pointerenter", () => scene.classList.add("is-photo-hover"));
   hit.addEventListener("pointerleave", () => scene.classList.remove("is-photo-hover"));
   dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
