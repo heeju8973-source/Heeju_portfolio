@@ -329,6 +329,8 @@ body {
   pointer-events: none;
 }
 
+/* 제본 링: 12/11 희주 요청으로 뺌(접히는 선과 안 맞아 어색). 되살리려면 아래 display:none 줄만 지우기 */
+.rings, #ab-page-rings, #ak-page-rings { display: none !important; }
 /* 제본 링: 모든 장 위. 표지가 덮여 있는 동안은 제본선 아래쪽만 */
 .rings {
   position: absolute; left: 0; top: 0; width: 1440px; height: 1024px;
