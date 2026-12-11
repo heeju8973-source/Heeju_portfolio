@@ -797,7 +797,10 @@
           <!-- 작업 장(공통 인터랙션만: 누르기·스크롤·키보드). 장 한 장 = 앞면(이전 장 아래 면) + 뒷면(다음 장 위 면) -->
           <!-- 장 1: 앞 S02 아래 면(script.js가 그림 사본을 넣음) / 뒤 S03 PEEKY 위 면 -->
           <div class="page-leaf" id="leaf-1">
-            <div class="page-face page-face--front" id="s02-bottom"></div>
+            <div class="page-face page-face--front" id="s02-bottom">
+              <!-- 인덱스 탭: 이 장(S02) 아래 가장자리에 붙어 함께 넘어감 -->
+              <div class="tab tab--about" aria-hidden="true"><span class="tab__text tab__text--open" lang="en">About me</span></div>
+            </div>
             <div class="page-face page-face--back">
               <!-- S03 PEEKY -->
               <section class="half half--top spread--s03" id="s03-top" aria-labelledby="s03-title" inert>
@@ -815,6 +818,8 @@
           <!-- 장 2: 앞 S03 아래 면 / 뒤 S04 Salonnière 위 면 -->
           <div class="page-leaf" id="leaf-2">
             <div class="page-face page-face--front">
+              <!-- 인덱스 탭: 이 장 아래 가장자리에 붙어 함께 넘어감. 표지가 덮이면 번호만(REQ-07-01) -->
+              <div class="tab tab--p1"><button class="tab__btn" type="button" data-go="s03"><span class="tab__text tab__text--closed" aria-hidden="true">1</span><span class="tab__text tab__text--open" lang="en">Project 1</span></button></div>
               <div class="half half--bottom spread--s03" id="s03-bottom" inert>
                 <!-- 스티커 뒤로 살짝 엿보이는 작업 사진·메모(REQ-02-07 메모 문구는 희주가 적을 때까지 [입력 필요]) -->
                 <div class="peek peek--photo" aria-hidden="true"><span class="peek__img"></span></div>
@@ -843,6 +848,8 @@
           </div>
           <!-- 마지막 아래 면: S04 -->
           <div class="page-last">
+            <!-- 인덱스 탭: 이 장 아래 가장자리에 붙어 함께 넘어감. 표지가 덮이면 번호만(REQ-07-01) -->
+              <div class="tab tab--p2"><button class="tab__btn" type="button" data-go="s04"><span class="tab__text tab__text--closed" aria-hidden="true">2</span><span class="tab__text tab__text--open" lang="en">Project 2</span></button></div>
             <div class="half half--bottom spread--s04" id="s04-bottom" inert>
                 <!-- 스티커 뒤로 살짝 엿보이는 작업 사진·메모(REQ-02-07 메모 문구는 희주가 적을 때까지 [입력 필요]) -->
                 <div class="peek peek--photo" aria-hidden="true"><span class="peek__img"></span></div>
@@ -855,15 +862,12 @@
                 </button>
               </div>
           </div>
-          <!-- 인덱스 탭(REQ-02-01): 표지가 덮여 있을 땐 번호만(REQ-07-01), 펼치면 글자. 3번 탭은 글자 없음·누를 수 없음 -->
-          <nav class="tabs" aria-label="장 이동">
-            <ul class="tabs__list">
-              <li class="tab tab--about" aria-hidden="true"><span class="tab__text tab__text--open" lang="en">About me</span></li>
-              <li class="tab tab--p1"><button class="tab__btn" type="button" data-go="s03"><span class="tab__text tab__text--closed" aria-hidden="true">1</span><span class="tab__text tab__text--open" lang="en">Project 1</span></button></li>
-              <li class="tab tab--p2"><button class="tab__btn" type="button" data-go="s04"><span class="tab__text tab__text--closed" aria-hidden="true">2</span><span class="tab__text tab__text--open" lang="en">Project 2</span></button></li>
-              <li class="tab tab--p3" aria-hidden="true"></li>
-            </ul>
-          </nav>
+          <!-- 종이 단면 두께, 제본 쪽 음영 -->
+          <div class="stack stack--lower" aria-hidden="true"></div>
+          <div class="stack stack--upper" aria-hidden="true"></div>
+          <div class="gutter" aria-hidden="true"></div>
+          <!-- 3번 탭이 붙은 그 뒤의 빈 장들(글자 없음, 누를 수 없음) -->
+          <div class="page-rest" aria-hidden="true"><div class="tab tab--p3"></div></div>
           <!-- 표지 뒤로 삐져나온 메모(REQ-07-01): 작업 장 메모와 같은 문구 -->
           <div class="cover-memo" aria-hidden="true"><span class="need">[입력 필요]</span></div>
           <!-- 제본 링: 모든 장 위에(script.js가 S02 그림의 링을 옮겨 옴) -->

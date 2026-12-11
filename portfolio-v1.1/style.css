@@ -2,6 +2,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .39 0 0 0 0 .34 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");  /* 종이 결(아주 옅은 얼룩) */
   --color-bg: #e6e6e4;          /* 바탕: 라이트 그레이(희주 결정) */
   --color-text: #1b2330;
   --color-navy: #1f3a5f;
@@ -66,7 +67,8 @@ body {
 .layer--under #cu-gold-stars,
 .layer--under #cu-scorpius,
 .layer--under #cu-title { display: none; }
-.layer--under { opacity: var(--under, 1); z-index: 25; pointer-events: none; }
+.layer--base { z-index: 1; }
+.layer--under { opacity: var(--under, 1); z-index: 44; pointer-events: none; }
 
 /* 3) 앞표지 한 장: 위 변을 축으로 회전 */
 .leaf {
@@ -106,6 +108,15 @@ body {
 }
 .face--front::after { clip-path: inset(0 384px 27px 384px round 0 0 16px 16px); }
 .face--back::after { clip-path: inset(0 384px 0 384px); opacity: var(--shade-back, 0); }
+/* 표지 뒷면에 붙은 S02 위 면에도 종이 결 */
+.face--back::before {
+  content: "";
+  position: absolute;
+  inset: 62px 400px 0;
+  z-index: 1;
+  background: var(--paper-grain);
+  pointer-events: none;
+}
 
 /* 표지 별: 크리스마스 트리 불빛처럼 제각각 반짝임(script.js가 별마다 빠르기·시작 시점을 다르게 줌) */
 #cf-gold-stars, #cf-scorpius-stars { filter: drop-shadow(0 0 2.5px rgba(255, 214, 128, 0.75)); }
@@ -146,11 +157,11 @@ body {
 /* 사진 누르는 자리 */
 .photo-hit {
   position: absolute;
-  z-index: 45;
+  z-index: 55;
   left: 640px;
   top: 250px;
   width: 384px;
-  height: 718px;
+  height: 664px;               /* 아래쪽 인덱스 탭을 덮지 않게 */
   padding: 0;
   border: 0;
   border-radius: 24px;
@@ -175,8 +186,9 @@ body {
 
 /* 이력 팝업(희주 디자인): 뒤 화면 흐림 + 연한 하늘색 둥근 카드, 왼쪽 위 About Me */
 .career {
-  width: min(580px, 92vw);
-  height: min(808px, 88svh);
+  /* 책보다 조금 작게(희주 12/11: 너무 작아 보임). --book-w/h는 script.js가 책 크기로 넣음 */
+  width: clamp(min(92vw, 360px), calc(var(--book-w, 600px) * 0.94), 94vw);
+  height: min(calc(var(--book-h, 860px) * 0.94), 94svh);
   padding: 64px 46px 48px;
   border: 0;
   border-radius: 24px;
@@ -245,16 +257,50 @@ body {
   left: 0;
   top: 512px;
   width: 1440px;
-  height: 460px;              /* 아래 면 종이 높이(512~972) */
+  height: 540px;              /* 아래 면 종이(512~972) + 아래로 튀어나온 인덱스 탭 자리 */
 }
 .page-leaf {
   transform-origin: 50% 0;
   transform: rotateX(var(--angle, 0deg));
   transform-style: preserve-3d;
   pointer-events: none;
-  opacity: var(--pages, 0);   /* 표지가 열리기 시작하면 보임 */
 }
-.page-last { z-index: 15; pointer-events: none; opacity: var(--pages, 0); }
+.page-last { z-index: 32; pointer-events: none; }
+/* 넘기는 동안만: 장을 띠 9개로 나눠 둥글게 휘게(script.js). 평소엔 평평한 장(.page-face)을 보여 줌 */
+.page-leaf.is-curling > .page-face { opacity: 0; pointer-events: none; }  /* visibility를 쓰면 그림의 clipPath까지 사라짐 */
+.curl { position: absolute; inset: 0; transform-style: preserve-3d; visibility: hidden; }
+.page-leaf.is-curling > .curl { visibility: visible; }
+.cband {
+  position: absolute;
+  left: 0;
+  width: 1440px;
+  height: 60px;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+}
+.cband > .cband { top: 60px; }
+.cband__side {
+  position: absolute;
+  inset: 0 400px -4px;          /* 띠 사이 틈이 보이지 않게 아래로 4px 겹침 */
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.cband__side--back { transform: rotateX(180deg); }
+.cband__content { position: absolute; left: -400px; width: 1440px; height: 540px; }
+/* 띠마다 기울기에 따라 그늘(앞면), 뒷면은 조금 더 어둡게(희주 6) */
+/* 그늘은 띠 위·아래 값을 이어 그라데이션으로(띠 경계가 줄무늬로 보이지 않게), 종이 부분(460px까지)만 */
+.cband__side::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--shade-h, 64px);   /* 띠가 겹친 4px까지 같은 그늘(script.js) */
+  background: linear-gradient(rgba(10, 16, 34, var(--sa, 0)), rgba(10, 16, 34, var(--sb, 0)));
+  pointer-events: none;
+}
+.cband__side--back::after { top: auto; bottom: 0; background: linear-gradient(rgba(10, 16, 34, var(--sb2, 0)), rgba(10, 16, 34, var(--sa2, 0))); }
 .page-face {
   position: absolute;
   inset: 0;
@@ -268,16 +314,25 @@ body {
 .page-face::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 0 0 80px;
   background: #0a1022;
   opacity: var(--shade, 0);
+  pointer-events: none;
+}
+/* S02 아래 면(그림)에도 종이 결 */
+#s02-bottom::before {
+  content: "";
+  position: absolute;
+  inset: 0 400px 80px;
+  z-index: 1;
+  background: var(--paper-grain);
   pointer-events: none;
 }
 
 /* 제본 링: 모든 장 위. 표지가 덮여 있는 동안은 제본선 아래쪽만 */
 .rings {
   position: absolute; left: 0; top: 0; width: 1440px; height: 1024px;
-  z-index: 30; pointer-events: none; overflow: visible;
+  z-index: 45; pointer-events: none; overflow: visible;
   clip-path: inset(var(--rings-top, 512px) 0 0 0);
 }
 
@@ -286,16 +341,21 @@ body {
   position: absolute;
   left: 400px;
   width: 640px;
-  background: #fbfbfa;
+  background: var(--paper-grain), #f8f4ea;   /* 크림색 종이(12/11 참고 사진) */
   pointer-events: auto;
 }
-.half--top { top: 48px; height: 412px; padding: 26px 52px 0; display: flex; flex-direction: column; gap: 10px; }
+/* 종이 모서리를 아주 살짝, 고르지 않게 둥글게(희주 7) */
+.half--top { border-radius: 4px 6px 2px 3px; }
+.half--bottom { border-radius: 2px 3px 7px 5px; box-shadow: 0 2px 3px rgba(40, 36, 30, 0.10), 0 8px 18px rgba(40, 36, 30, 0.08); }
+.half--top { top: 128px; height: 412px; padding: 26px 52px 0; display: flex; flex-direction: column; gap: 10px; }
 .half--bottom, .page-last .half { top: 0; height: 460px; }
-.half::before {                       /* 안쪽 종이 결(S02와 같은 회색 판) */
+.half::before {                       /* 작업 장은 회색 판 없이 크림 종이 그대로(12/11) */
+  display: none;
   content: "";
   position: absolute;
   inset: 10px 16px 4px;
-  background: #ececea;
+  border-radius: 3px;
+  background: var(--paper-grain), #ececea;
   pointer-events: none;
 }
 .half--top::before { inset: 10px 16px 0; }
@@ -488,37 +548,85 @@ body {
 .band dt { flex: none; width: 68px; font-weight: 700; color: var(--color-navy); }
 .band dd { margin: 0; color: #1b2330; }
 
-/* 인덱스 탭(REQ-02-01, REQ-07-01): 책 오른쪽으로 튀어나온 세로 탭. 표지가 덮이면 번호만, 펼치면 글자 */
-.tabs { position: absolute; left: 1018px; top: 528px; width: 96px; z-index: 20; }  /* 낮은 화면(약 0.46배)에서도 44px 이상 */
-.tabs__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
-.tab { display: flex; height: 128px; border-radius: 0 12px 12px 0; }
-.tab--about { height: 124px; background: #f59a9a; }
-.tab--p1 { background: #f5d27e; }
-.tab--p2 { background: #dcaac6; }
-.tab--p3 { height: 40px; background: #7f9e8c; }
+/* 인덱스 탭(REQ-02-01, REQ-07-01, 희주 1): 각 장 아래 가장자리에 붙어 장과 함께 넘어감.
+   가로 글자, 장마다 자리를 옆으로 비켜 계단처럼. 종이 아래로 52px 튀어나오고 28px은 종이에 겹침(누르는 높이 80 → 폰 약 45px) */
+.tab {
+  position: absolute;
+  top: 440px;                  /* 장 아래 끝(460)보다 20px 위에서 시작, 44px 튀어나옴: 가로로 길고 납작하게(희주) */
+  height: 64px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 16px 7px;
+  z-index: 2;
+  border-radius: 3px 3px 12px 12px;
+  background: var(--paper-grain), var(--tab-color);
+  box-shadow: 0 2px 4px rgba(40, 36, 30, 0.16);
+  pointer-events: auto;
+}
+.tab--about { left: 424px; width: 160px; --tab-color: #f59a9a; }
+.tab--p1    { left: 596px; width: 176px; --tab-color: #f5d27e; padding: 0; }
+.tab--p2    { left: 784px; width: 176px; --tab-color: #dcaac6; padding: 0; }
+.tab--p3    { left: 972px; width: 52px;  --tab-color: #7f9e8c; }
+.page-rest { position: absolute; left: 0; top: 512px; width: 1440px; height: 540px; z-index: 30; pointer-events: none; }
 .tab__btn {
   flex: 1;
+  align-self: stretch;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: 0 0 0 36px;          /* 왼쪽은 종이 가장자리에 겹친 부분 */
+  padding: 0 12px 7px;
   border: 0;
   border-radius: inherit;
   background: transparent;
   cursor: pointer;
 }
-.tab--about { align-items: center; justify-content: center; padding-left: 36px; }
 .tab__text {
-  writing-mode: vertical-rl;
   font-family: var(--font-serif-en);
   font-weight: 700;
-  font-size: 28px;              /* 휴대폰 세로(약 0.52배)에서 14px 이상(REQ-06-06) */
+  font-size: 28px;              /* 휴대폰 세로(약 0.56배)에서 14px 이상(REQ-06-06) */
+  line-height: 1.1;
+  white-space: nowrap;
   color: #1c1c1c;
 }
-.tab__text--closed { writing-mode: horizontal-tb; }
 .tab__text--open, .is-open .tab__text--closed { display: none; }
 .is-open .tab__text--open { display: inline; }
 .tab__btn:focus-visible { outline: 8px solid var(--color-focus); outline-offset: 2px; }
+
+/* 종이 단면 두께(희주 3): 아래쪽은 남은 장 수, 위쪽은 넘긴 장 수만큼 겹친 가장자리 */
+.stack {
+  position: absolute;
+  left: 404px;
+  width: 632px;
+  pointer-events: none;
+  background: repeating-linear-gradient(#f4f1ea 0 2px, #cbc4b4 2px 3px);
+  border-radius: 0 0 4px 4px;
+}
+.stack--lower { top: 972px; height: calc(var(--lower-n, 3) * 3px); z-index: 29; }
+.stack--upper { bottom: calc(1024px - 100px); height: calc(var(--upper-n, 0) * 3px); z-index: 9; border-radius: 4px 4px 0 0; }
+
+/* 제본 쪽 휘어 들어가는 음영과 제본 그림자(희주 4·8) */
+.gutter {
+  position: absolute;
+  left: 400px;
+  top: 452px;
+  width: 640px;
+  height: 120px;
+  z-index: 43;
+  pointer-events: none;
+  background: linear-gradient(rgba(30, 26, 20, 0) 0%, rgba(30, 26, 20, 0.06) 30%, rgba(30, 26, 20, 0.16) 50%, rgba(255, 255, 255, 0.10) 54%, rgba(30, 26, 20, 0.07) 66%, rgba(30, 26, 20, 0) 100%);
+  opacity: var(--pages, 0);
+}
+/* 넘기는 장 아래에 생기는 그림자: 장이 세워질수록 넓고 진해졌다가 넘어가면 사라짐 */
+.flip-shadow {
+  position: absolute;
+  left: 400px;
+  top: 512px;
+  width: 640px;
+  height: 460px;
+  pointer-events: none;
+  background: linear-gradient(rgba(10, 16, 34, var(--fs-a, 0)) 0, rgba(10, 16, 34, 0) var(--fs-len, 0px));
+}
 
 /* 표지 뒤로 삐져나온 메모(REQ-07-01): 표지가 열리면 사라짐 */
 .cover-memo {
@@ -528,7 +636,7 @@ body {
   width: 190px;
   height: 140px;
   padding: 12px 14px;
-  z-index: 35;
+  z-index: 47;
   background: repeating-linear-gradient(#fffdf6 0 27px, #c9d6e8 27px 29px);
   box-shadow: 0 2px 6px rgba(20, 24, 32, 0.18);
   transform: rotate(6deg);
@@ -607,7 +715,7 @@ body {
   top: 512px;
   width: 672px;
   height: 447px;
-  z-index: 45;
+  z-index: 55;
   padding: 0;
   border: 0;
   border-radius: 6px 6px 16px 16px;
@@ -615,3 +723,41 @@ body {
   cursor: pointer;
 }
 .cover-hit:focus-visible { outline: 8px solid var(--color-focus); outline-offset: 6px; }
+
+/* ===== 12/11 저녁: 작업 장을 깔끔·단정하게(참고: references/2026-12-11/tomato-diary-ref.png) =====
+   크림 종이, 장마다 한 색(탭 색) + 큰 색면 원 하나, 흰 라벨 스티커, 정보는 연베이지 종이 한 장에. 꾸밈은 늘리지 않음 */
+.keywords li {
+  border: 0;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(40, 36, 30, 0.14), 0 3px 8px rgba(40, 36, 30, 0.08);
+  color: #1b2330;
+}
+.half__label { box-shadow: 0 1px 2px rgba(40, 36, 30, 0.12); }
+.band {
+  border-top: 0;
+  border-bottom: 0;
+  border-radius: 3px;
+  padding: 10px 14px;
+  background: var(--paper-grain), #efe6d6;
+  box-shadow: 0 1px 2px rgba(40, 36, 30, 0.10);
+}
+/* 큰 색면 원: 아래 면 대표 스티커 뒤 */
+.half--bottom::after {
+  content: "";
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  background: var(--point);
+  opacity: 0.85;
+  pointer-events: none;
+}
+.spread--s03.half--bottom::after { left: 28px; top: 170px; }
+.spread--s04.half--bottom::after { left: 352px; top: 40px; }
+.half--bottom > * { z-index: 1; }
+/* 대표 스티커는 흰 테두리 그대로, 그림자는 부드럽게 */
+.work-sticker { box-shadow: 0 2px 4px rgba(40, 36, 30, 0.16), 0 8px 20px rgba(40, 36, 30, 0.10); }
+.peek { box-shadow: 0 1px 3px rgba(40, 36, 30, 0.14); }
+/* 낮은 화면(200% 확대 등)에서도 누르는 높이 44px 이상: 탭 위 종이 쪽으로 보이지 않는 누르는 자리를 더함 */
+.tab__btn { position: relative; }
+.tab__btn::before { content: ""; position: absolute; left: 0; right: 0; top: -36px; height: 36px; }
