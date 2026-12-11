@@ -101,6 +101,7 @@
     scene.style.setProperty("--tabs", clamp((flip - 0.6) / 0.4).toFixed(3));
     scene.style.setProperty("--pages", flip > 0 ? "1" : "0");
     scene.classList.toggle("is-open", flip >= 0.5);   // 탭: 덮이면 번호만, 펼치면 글자
+    coverHit.hidden = flip > 0;   // 표지가 넘어가기 시작하면 누르는 자리 없앰
     const shown = clamp((flip - 0.6) / 0.4);
     job.style.setProperty("--below", shown.toFixed(3));
     // 휴대폰 소개 문장은 자기소개 장(S02)에서만: 다음 장으로 넘어가기 시작하면 사라짐
@@ -174,6 +175,12 @@
   });
 
   // 인덱스 탭 누르면 그 작업 장으로(REQ-02-01). 기본 스크롤로 이동하므로 키보드 스크롤 키와도 같은 길
+  // 표지 누르면 S02까지 넘어감(글자 올라옴까지 끝난 자리)
+  const coverHit = document.getElementById("cover-hit");
+  coverHit.addEventListener("click", () => {
+    const max = track.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: max * ((SEG.rise[1] + SEG.leaf1[0]) / 2), behavior: reduce.matches ? "auto" : "smooth" });
+  });
   const STOP = { s03: (SEG.leaf1[1] + SEG.leaf2[0]) / 2, s04: (SEG.leaf2[1] + 1) / 2 };
   document.querySelectorAll("[data-go]").forEach((btn) => {
     btn.addEventListener("click", () => {

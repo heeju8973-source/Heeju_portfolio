@@ -599,3 +599,19 @@ body {
 .career__list dd p { margin: 0; }
 .career__item + .career__item, .career__sub + .career__item { margin-top: 8px; }
 .career__sub { font-size: 0.9375rem; color: #4a5568; }
+
+/* 표지 누르는 자리(희주 12/11): 덮인 표지 위, 다 열리면 숨김 */
+.cover-hit {
+  position: absolute;
+  left: 384px;
+  top: 512px;
+  width: 672px;
+  height: 447px;
+  z-index: 45;
+  padding: 0;
+  border: 0;
+  border-radius: 6px 6px 16px 16px;
+  background: transparent;
+  cursor: pointer;
+}
+.cover-hit:focus-visible { outline: 8px solid var(--color-focus); outline-offset: 6px; }
