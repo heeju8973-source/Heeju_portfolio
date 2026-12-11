@@ -28,15 +28,86 @@
   });
   document.getElementById("s02-bottom").appendChild(copy);
   rings.appendChild(baseSvg.querySelector("#ab-page-rings").cloneNode(true));
+
+  // 0-1) 휘는 장(희주 12/11 "진짜 책처럼"): 넘기는 동안만 장을 띠 9개로 나눠 띠마다 조금씩 다르게 기울임.
+  //      띠마다 앞면·뒷면 사본을 넣고(누를 수 없음, 화면 읽기에서 뺌), 평소엔 원래 평평한 장을 보여 줌.
+  const N = 9, H = 540, BH = H / N;
+  function cleanClone(el) {
+    const c = el.cloneNode(true);
+    c.removeAttribute("id");
+    c.querySelectorAll("[id]").forEach((x) => x.removeAttribute("id"));
+    c.style.transform = "none";
+    return c;
+  }
+  function buildCurl(leafEl) {
+    const front = leafEl.querySelector(".page-face--front");
+    const back = leafEl.querySelector(".page-face--back");
+    const curl = document.createElement("div");
+    curl.className = "curl";
+    curl.setAttribute("aria-hidden", "true");
+    curl.inert = true;
+    const bands = [];
+    let parent = curl;
+    for (let k = 0; k < N; k++) {
+      const band = document.createElement("div");
+      band.className = "cband";
+      const sides = [["front", front, -k * BH], ["back", back, -(H - (k + 1) * BH)]].map(([kind, face, top]) => {
+        const side = document.createElement("div");
+        side.className = `cband__side cband__side--${kind}`;
+        const content = document.createElement("div");
+        content.className = "cband__content";
+        content.style.top = `${top}px`;
+        content.appendChild(cleanClone(face));
+        side.appendChild(content);
+        band.appendChild(side);
+        return side;
+      });
+      parent.appendChild(band);
+      bands.push({ band, sides });
+      parent = band;
+    }
+    leafEl.appendChild(curl);
+    // 넘기는 장 아래에 생기는 그림자
+    const shadow = document.createElement("div");
+    shadow.className = "flip-shadow";
+    leafEl.parentNode.insertBefore(shadow, leafEl);
+    return { bands, shadow };
+  }
+  const curls = leaves.map(buildCurl);
+
+  // 띠별 각도: 제본 쪽이 먼저 일어나고 아래 끝은 늦게 따라와 둥근 곡선이 됨. 처음엔 한쪽 모서리가 살짝 앞섬
+  function setCurl(c, deg) {
+    const r = Math.sin((deg * Math.PI) / 180);
+    const lift = 1 - deg / 180;
+    const angleAt = (t) => deg - 48 * r * Math.pow(t, 1.6);       // t: 제본(0) → 아래 끝(1)
+    const shadeAt = (a) => 0.22 * Math.abs(Math.sin((a * Math.PI) / 180));
+    let prev = 0;
+    c.bands.forEach(({ band, sides }, k) => {
+      const abs = angleAt(k / (N - 1));
+      const twist = k === 0 ? 0 : 0.6 * r * lift;      // 띠마다 조금씩 비틀어 모서리가 먼저 들린 모양
+      band.style.transform = `rotateX(${(abs - prev).toFixed(2)}deg) rotateZ(${twist.toFixed(2)}deg)`;
+      prev = abs;
+      const sa = shadeAt(abs), sb = shadeAt(angleAt(Math.min(1, (k + 1) / (N - 1))));
+      const paperH = Math.max(0, Math.min(BH + 4, 460 - k * BH));   // 탭 자리(460 아래)에는 그늘 없음, 겹친 4px까지
+      const [front, back] = sides;
+      front.style.setProperty("--sa", sa.toFixed(3));
+      front.style.setProperty("--sb", sb.toFixed(3));
+      front.style.setProperty("--shade-h", `${paperH}px`);
+      // 뒷면은 조금 더 어둡게(희주 6)
+      back.style.setProperty("--sa2", (sa * 0.5 + 0.05).toFixed(3));
+      back.style.setProperty("--sb2", (sb * 0.5 + 0.05).toFixed(3));
+      back.style.setProperty("--shade-h", `${paperH}px`);
+    });
+  }
   baseSvg.querySelector("#ab-page-rings").setAttribute("visibility", "hidden");
 
   // 1) 책을 화면에 비율 그대로 맞춤(SVG 좌표 y 30~1000). 책 위 여백(y 30~86)에 직무 한 줄(REQ-01-05)
-  //    가로는 책+인덱스 탭(x 376~1124)만 넣어, 폭이 좁은 화면에서 좌우 바탕을 줄이고 책을 더 크게(REQ-06-06)
-  const VIEW = { x: 376, y: 30, w: 748, h: 970 };
+  //    가로는 책(x 384~1056)만 넣어, 폭이 좁은 화면에서 좌우 바탕을 줄이고 책을 더 크게(REQ-06-06). 탭은 아래로 튀어나옴
+  const VIEW = { x: 372, y: 30, w: 714, h: 1000 };  // 책(x 384~1056) + 종이 밖으로 살짝 나온 인덱스 끝(~1080)
   const below = document.getElementById("below");
   const job = document.getElementById("job-line");
   function fit() {
-    const vw = document.documentElement.clientWidth;
+    const vw = document.querySelector(".stage").clientWidth;   // 스크롤바 자리를 뺀 실제 무대 폭
     const vh = window.innerHeight;
     const s = Math.min(vw / VIEW.w, vh / VIEW.h);
     // 높이에 맞춰질 땐 책(가운데 x 720)을 화면 가운데에, 탭이 화면 밖으로 나가지 않게
@@ -48,7 +119,10 @@
     scene.style.setProperty("--tx", `${tx}px`);
     scene.style.setProperty("--ty", `${ty}px`);
     job.style.setProperty("--job-top", `${ty + 58 * s}px`);
-    below.style.setProperty("--below-top", `${ty + 996 * s + 12}px`);
+    // 팝업 크기를 책 크기에 맞춤(책보다 조금 작게)
+    document.documentElement.style.setProperty("--book-w", `${672 * s}px`);
+    document.documentElement.style.setProperty("--book-h", `${900 * s}px`);
+    below.style.setProperty("--below-top", `${ty + 1030 * s + 8}px`);
   }
 
   // 2) 별 반짝임: 별마다 빠르기와 시작 시점을 다르게(트리 불빛처럼 제각각)
@@ -81,6 +155,10 @@
     s04: { els: [document.getElementById("s04-top"), document.getElementById("s04-bottom")] },
   };
   let current = null;
+  // 인덱스(장 오른쪽 옆면): 어느 장에 붙어 있는지(leaf 번호, null = 넘기지 않는 마지막 장)와 장 위 끝에서의 자리
+  const NAV = [["s02", 0, 40], ["s03", 1, 128], ["s04", null, 216]].map(([go, leaf, t]) => ({
+    btn: document.querySelector(`.tabnav__btn[data-go="${go}"]`), leaf, t,
+  }));
 
   function update() {
     const max = track.offsetHeight - window.innerHeight;
@@ -107,7 +185,7 @@
     // 휴대폰 소개 문장은 자기소개 장(S02)에서만: 다음 장으로 넘어가기 시작하면 사라짐
     below.style.setProperty("--below", (shown * (1 - clamp(seg(p, SEG.leaf1) * 3))).toFixed(3));
     // 표지가 반을 넘기 전에는 표지(앞)가 위, 넘긴 뒤에는 넘어간 장들이 그 위에 쌓임
-    leaf.style.zIndex = flip < 0.5 ? "40" : "10";
+    leaf.style.zIndex = flip < 0.5 ? "50" : "10";
     scene.style.setProperty("--rings-top", flip < 0.5 ? "512px" : "0px");
 
     const t = seg(p, SEG.rise);
@@ -118,11 +196,41 @@
 
     // 장 넘김: 아래쪽에 있을 땐 먼저 넘길 장이 위, 위로 넘어가면 나중에 넘긴 장이 위
     const f = [seg(p, SEG.leaf1), seg(p, SEG.leaf2)];
+    let flipped = 0;
+    const state = [];
     leaves.forEach((el, i) => {
       const deg = reduce.matches ? (f[i] >= 0.5 ? 180 : 0) : ease(f[i]) * 180;
-      el.style.setProperty("--angle", `${deg.toFixed(2)}deg`);
-      el.style.setProperty("--shade", reduce.matches ? "0" : (Math.sin(ease(f[i]) * Math.PI) * 0.35).toFixed(3));
-      el.style.zIndex = deg < 90 ? String(19 - i) : String(11 + i);
+      const curling = !reduce.matches && f[i] > 0 && f[i] < 1;
+      state[i] = { deg, curling };
+      el.classList.toggle("is-curling", curling);
+      if (curling) {
+        el.style.setProperty("--angle", "0deg");
+        setCurl(curls[i], deg);
+      } else {
+        el.style.setProperty("--angle", `${deg.toFixed(2)}deg`);
+      }
+      el.style.setProperty("--shade", "0");
+      // 아래쪽에 있을 땐 먼저 넘길 장이 위(38, 36), 위로 넘어가면 나중에 넘긴 장이 위(11, 12)
+      const z = deg < 90 ? 40 - 2 * (i + 1) : 10 + (i + 1);
+      el.style.zIndex = String(z);
+      const sh = curls[i].shadow;
+      sh.style.zIndex = String(39 - 2 * (i + 1));
+      const r = Math.sin((deg * Math.PI) / 180);
+      sh.style.setProperty("--fs-a", (deg < 90 ? 0.32 * r : 0.18 * r).toFixed(3));
+      sh.style.setProperty("--fs-len", `${(40 + 320 * r).toFixed(0)}px`);
+      if (deg >= 90) flipped++;
+    });
+    // 종이 단면 두께: 아래쪽 = 아직 안 넘긴 장 + 마지막 장, 위쪽 = 넘긴 장
+    scene.style.setProperty("--lower-n", String(leaves.length - flipped + 1));
+    scene.style.setProperty("--upper-n", String(flipped));
+
+    // 인덱스 누르는 자리: 그 인덱스가 붙은 장이 넘어갔으면 위 장 쪽(거꾸로 붙은 자리), 아니면 아래 장 쪽.
+    // 장이 휘며 넘어가는 동안엔 잠깐 숨김
+    NAV.forEach(({ btn, leaf: li, t }) => {
+      const st = li === null ? { deg: 0, curling: false } : state[li];
+      btn.hidden = st.curling;
+      const y = st.deg >= 90 ? 512 - (t + 56) : 512 + t;
+      btn.style.setProperty("--y", `${y - 16}px`);
     });
 
     // 지금 펼쳐져 멈춘 장만 누를 수 있음(넘기는 중엔 없음)
@@ -140,6 +248,10 @@
         });
       });
       current = now;
+      NAV.forEach(({ btn }) => {
+        if (btn.dataset.go === now) btn.setAttribute("aria-current", "page");
+        else btn.removeAttribute("aria-current");
+      });
     }
     hint.style.opacity = p > 0.02 ? "0" : "1";
   }
@@ -181,7 +293,7 @@
     const max = track.offsetHeight - window.innerHeight;
     window.scrollTo({ top: max * ((SEG.rise[1] + SEG.leaf1[0]) / 2), behavior: reduce.matches ? "auto" : "smooth" });
   });
-  const STOP = { s03: (SEG.leaf1[1] + SEG.leaf2[0]) / 2, s04: (SEG.leaf2[1] + 1) / 2 };
+  const STOP = { s02: (SEG.rise[1] + SEG.leaf1[0]) / 2, s03: (SEG.leaf1[1] + SEG.leaf2[0]) / 2, s04: (SEG.leaf2[1] + 1) / 2 };
   document.querySelectorAll("[data-go]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const max = track.offsetHeight - window.innerHeight;
