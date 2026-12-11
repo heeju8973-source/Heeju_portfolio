@@ -10,6 +10,7 @@
   --color-focus: #1f3a5f;       /* 초점 윤곽선 남색(REQ-06-01) */
   --font-serif-en: "Cormorant Garamond", "Noto Serif KR", serif;
   --font-serif-ko: "Noto Serif KR", serif;
+  --font-popup: "Pretendard Variable", Pretendard, sans-serif;  /* 희주 12/12: 팝업 안 모든 글씨 */
 }
 
 html, body { margin: 0; }
@@ -841,3 +842,6 @@ body {
 }
 .stack--lower { height: calc(6px + var(--lower-n, 3) * 3px); }
 .stack--upper { height: calc(var(--upper-n, 0) * 4px); }
+
+/* 팝업 안 모든 글씨 = Pretendard (희주 12/12) */
+.career, .career *, .work .career__title { font-family: var(--font-popup); }
