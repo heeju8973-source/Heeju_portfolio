@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+KR:wght@500;700&family=Yellowtail&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Nanum+Pen+Script&family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+KR:wght@500;700&family=Yellowtail&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -43,13 +43,14 @@
 <linearGradient id="ab-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a52"/><stop offset="1" stop-color="#6e5140"/></linearGradient>
 <filter id="ab-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
 <filter id="ab-tiny" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.5"/></filter>
+<pattern id="ab-cloth" patternUnits="userSpaceOnUse" width="256" height="256"><image href="assets/bookcloth.jpg" width="256" height="256"/></pattern>
 <clipPath id="ab-coverClip"><rect x="384" y="86" width="672" height="900" rx="6"/></clipPath>
 <clipPath id="ab-pageClip"><rect x="416" y="110" width="608" height="858"/></clipPath>
 </defs>
 <rect id="ab-background" width="1440" height="1024" fill="#E6E6E4"/>
 <g id="ab-index-tabs-back"><g id="ab-tab-project-1"><rect x="944" y="646" width="139" height="40" rx="9" fill="#f5d27e"/><text x="1075" y="673" text-anchor="end" font-family="Cormorant Garamond, serif" font-size="22" font-weight="600" fill="#1c1c1c">Project 1</text></g><g id="ab-tab-project-2"><rect x="944" y="704" width="139" height="40" rx="9" fill="#dcaac6"/><text x="1075" y="731" text-anchor="end" font-family="Cormorant Garamond, serif" font-size="22" font-weight="600" fill="#1c1c1c">Project 2</text></g><g id="ab-tab-project-3"><rect x="944" y="762" width="139" height="40" rx="9" fill="#7f9e8c"/><text x="1075" y="789" text-anchor="end" font-family="Cormorant Garamond, serif" font-size="22" font-weight="600" fill="#1c1c1c">Project 3</text></g></g>
 <g id="ab-cover"><rect x="384" y="86" width="672" height="900" rx="6" fill="#102a52"/>
-<image x="384" y="86" width="672" height="900" preserveAspectRatio="xMidYMid slice" clip-path="url(#ab-coverClip)" href="assets/leather.jpg"/></g>
+<rect x="384" y="86" width="672" height="900" rx="6" fill="url(#ab-cloth)"/><rect x="384" y="86" width="672" height="900" rx="6" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2.2"/></g>
 <rect id="ab-page-white" x="400" y="100" width="640" height="872" fill="#fbfbfa"/>
 <g id="ab-page" clip-path="url(#ab-pageClip)">
 <rect x="416" y="110" width="608" height="858" fill="#ececea"/>
@@ -101,9 +102,21 @@
 <linearGradient id="cu-pages" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8e1cf"/><stop offset="1" stop-color="#f8f3e7"/></linearGradient>
 <linearGradient id="cu-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
 <filter id="cu-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12"/></filter>
+<pattern id="cu-cloth" patternUnits="userSpaceOnUse" width="256" height="256"><image href="assets/bookcloth.jpg" width="256" height="256"/></pattern>
+<radialGradient id="cu-light" cx=".28" cy=".18" r="1.05"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
+<linearGradient id="cu-hinge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".35" stop-color="#000" stop-opacity=".12"/><stop offset=".55" stop-color="#fff" stop-opacity=".07"/><stop offset=".7" stop-color="#000" stop-opacity=".05"/><stop offset=".78" stop-color="#000" stop-opacity=".55"/><stop offset=".86" stop-color="#000" stop-opacity=".2"/><stop offset=".93" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="cu-foil" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+<feMorphology in="SourceAlpha" operator="dilate" radius=".9" result="d"/><feGaussianBlur in="d" stdDeviation=".7" result="db"/><feComposite in="db" in2="SourceAlpha" operator="out" result="ring"/>
+<feFlood flood-color="#020814" flood-opacity=".55"/><feComposite in2="ring" operator="in" result="ringShade"/>
+<feOffset in="SourceAlpha" dy="1.2" result="dn"/><feComposite in="SourceAlpha" in2="dn" operator="out" result="topE"/><feFlood flood-color="#5a3f12" flood-opacity=".7"/><feComposite in2="topE" operator="in" result="topShade"/>
+<feOffset in="SourceAlpha" dy="-1" result="up"/><feComposite in="SourceAlpha" in2="up" operator="out" result="botE"/><feFlood flood-color="#fff4cf" flood-opacity=".75"/><feComposite in2="botE" operator="in" result="botLight"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .25  0 0 0 0 .17  0 0 0 0 .05  0 0 0 -1.4 .9" result="na"/><feComposite in="na" in2="SourceAlpha" operator="in" result="speck"/>
+<feMerge><feMergeNode in="ringShade"/><feMergeNode in="SourceGraphic"/><feMergeNode in="speck"/><feMergeNode in="topShade"/><feMergeNode in="botLight"/></feMerge>
+</filter>
 <clipPath id="cu-coverClip"><path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z"/></clipPath>
 </defs>
 <rect id="cu-background" width="1440" height="1024" fill="#E6E6E4"/>
+<path d="M392 530 H1056 Q1062 530 1062 536 V968 Q1062 982 1048 982 H404 Q390 982 390 968 V536 Q390 530 396 530Z" fill="#0b1020" opacity=".3" style="filter:blur(3px)"/>
 <path id="cu-shadow" d="M400 538 H1060 Q1066 538 1066 544 V969 Q1066 985 1050 985 H410 Q394 985 394 969 V544 Q394 538 400 538Z" fill="#0b1020" opacity=".32" filter="url(#cu-blur)"/>
 <path id="cu-back-cover" d="M392 520 H1052 Q1058 520 1058 526 V961 Q1058 979 1040 979 H404 Q386 979 386 961 V526 Q386 520 392 520Z" fill="url(#cu-back)"/>
 <path id="cu-page-block" d="M398 518 H1044 Q1050 518 1050 524 V958 Q1050 970 1038 970 H404 Q392 970 392 958 V524 Q392 518 398 518Z" fill="url(#cu-pages)"/>
@@ -113,13 +126,14 @@
 <path d="M408 963.1 H1036" stroke="#cdc4af" stroke-width=".5" opacity=".75"/>
 <g id="cu-front-cover">
 <path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="url(#cu-navy)"/>
-<image clip-path="url(#cu-coverClip)" x="384" y="512" width="672" height="447" preserveAspectRatio="xMidYMid slice" href="assets/leather.jpg"/>
-<rect x="384" y="532" width="672" height="2.5" fill="#06122a" opacity=".55" clip-path="url(#cu-coverClip)"/>
-<rect x="384" y="534.5" width="672" height="1.2" fill="#fff" opacity=".08" clip-path="url(#cu-coverClip)"/>
-<path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="url(#cu-sheen)"/>
-<path d="M391 513 H1049 Q1055 513 1055 519 V943 Q1055 958 1040 958 H400 Q385 958 385 943 V519 Q385 513 391 513Z" fill="none" stroke="#fff" stroke-opacity=".10" stroke-width="1.5"/>
+<path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="url(#cu-cloth)"/>
+<rect x="384" y="512" width="672" height="34" fill="url(#cu-hinge)" clip-path="url(#cu-coverClip)"/>
+
+<path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="url(#cu-light)"/>
+<path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2.2"/>
+<path d="M392 515 H1048 Q1053 515 1053 520 V942 Q1053 956 1039 956 H401 Q387 956 387 942 V520 Q387 515 392 515Z" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2"/>
 </g>
-<g id="cu-gold-stars" fill="url(#cu-gold)">
+<g id="cu-gold-stars" filter="url(#cu-foil)" fill="url(#cu-gold)">
 <circle cx="500.4" cy="870.1" r="1.30"/>
 <circle cx="498.7" cy="897.4" r="0.90"/>
 <circle cx="876.0" cy="637.8" r="1.30"/>
@@ -376,7 +390,7 @@
 <path d="M715.5 900.0 L716.7 902.9 L719.8 903.2 L717.4 905.2 L718.2 908.2 L715.5 906.6 L712.9 908.2 L713.6 905.2 L711.2 903.2 L714.3 902.9Z"/>
 <path d="M439.4 852.1 Q439.8 856.7 444.4 857.1 Q439.8 857.5 439.4 862.1 Q439.0 857.5 434.4 857.1 Q439.0 856.7 439.4 852.1Z"/>
 <path d="M909.0 886.5 L910.6 890.3 L914.7 890.6 L911.6 893.3 L912.5 897.3 L909.0 895.2 L905.5 897.3 L906.5 893.3 L903.3 890.6 L907.4 890.3Z"/>
-</g><g id="cu-scorpius"><g id="cu-scorpius-lines" stroke="#d9b45e" stroke-width="1" stroke-linecap="round" opacity=".85" fill="none">
+</g><g id="cu-scorpius" filter="url(#cu-foil)"><g id="cu-scorpius-lines" stroke="#d9b45e" stroke-width="1" stroke-linecap="round" opacity=".85" fill="none">
 <path d="M1015.1 579.8 L1006.9 595.3"/>
 <path d="M1002.2 606.5 L996.4 625.0"/>
 <path d="M998.6 603.6 L967.1 620.5"/>
@@ -408,7 +422,7 @@
 <path d="M983.3 806.2 L984.7 809.6 L988.4 809.9 L985.6 812.4 L986.5 816.0 L983.3 814.0 L980.1 816.0 L981.0 812.4 L978.2 809.9 L981.9 809.6Z"/>
 <path d="M994.8 797.0 L995.7 799.2 L998.1 799.4 L996.3 801.0 L996.9 803.3 L994.8 802.1 L992.7 803.3 L993.3 801.0 L991.5 799.4 L993.9 799.2Z"/>
 </g></g>
-<g id="cu-title" font-family="Cormorant Garamond, Noto Serif KR, serif" font-weight="700" text-anchor="middle" fill="url(#cu-goldText)">
+<g id="cu-title" filter="url(#cu-foil)" font-family="Cormorant Garamond, Noto Serif KR, serif" font-weight="700" text-anchor="middle" fill="url(#cu-goldText)">
 <text x="721" y="775" font-size="84" letter-spacing="2">Heeju</text>
 <text x="721" y="868" font-size="84" letter-spacing="2">Portfolio</text>
 </g></svg></div>
@@ -423,6 +437,17 @@
 <linearGradient id="cf-pages" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8e1cf"/><stop offset="1" stop-color="#f8f3e7"/></linearGradient>
 <linearGradient id="cf-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
 <filter id="cf-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12"/></filter>
+<pattern id="cf-cloth" patternUnits="userSpaceOnUse" width="256" height="256"><image href="assets/bookcloth.jpg" width="256" height="256"/></pattern>
+<radialGradient id="cf-light" cx=".28" cy=".18" r="1.05"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
+<linearGradient id="cf-hinge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".35" stop-color="#000" stop-opacity=".12"/><stop offset=".55" stop-color="#fff" stop-opacity=".07"/><stop offset=".7" stop-color="#000" stop-opacity=".05"/><stop offset=".78" stop-color="#000" stop-opacity=".55"/><stop offset=".86" stop-color="#000" stop-opacity=".2"/><stop offset=".93" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="cf-foil" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+<feMorphology in="SourceAlpha" operator="dilate" radius=".9" result="d"/><feGaussianBlur in="d" stdDeviation=".7" result="db"/><feComposite in="db" in2="SourceAlpha" operator="out" result="ring"/>
+<feFlood flood-color="#020814" flood-opacity=".55"/><feComposite in2="ring" operator="in" result="ringShade"/>
+<feOffset in="SourceAlpha" dy="1.2" result="dn"/><feComposite in="SourceAlpha" in2="dn" operator="out" result="topE"/><feFlood flood-color="#5a3f12" flood-opacity=".7"/><feComposite in2="topE" operator="in" result="topShade"/>
+<feOffset in="SourceAlpha" dy="-1" result="up"/><feComposite in="SourceAlpha" in2="up" operator="out" result="botE"/><feFlood flood-color="#fff4cf" flood-opacity=".75"/><feComposite in2="botE" operator="in" result="botLight"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .25  0 0 0 0 .17  0 0 0 0 .05  0 0 0 -1.4 .9" result="na"/><feComposite in="na" in2="SourceAlpha" operator="in" result="speck"/>
+<feMerge><feMergeNode in="ringShade"/><feMergeNode in="SourceGraphic"/><feMergeNode in="speck"/><feMergeNode in="topShade"/><feMergeNode in="botLight"/></feMerge>
+</filter>
 <clipPath id="cf-coverClip"><path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z"/></clipPath>
 </defs>
 <rect id="cf-background" width="1440" height="1024" fill="#E6E6E4"/>
@@ -435,13 +460,14 @@
 <path d="M408 963.1 H1036" stroke="#cdc4af" stroke-width=".5" opacity=".75"/>
 <g id="cf-front-cover">
 <path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="url(#cf-navy)"/>
-<image clip-path="url(#cf-coverClip)" x="384" y="512" width="672" height="447" preserveAspectRatio="xMidYMid slice" href="assets/leather.jpg"/>
-<rect x="384" y="532" width="672" height="2.5" fill="#06122a" opacity=".55" clip-path="url(#cf-coverClip)"/>
-<rect x="384" y="534.5" width="672" height="1.2" fill="#fff" opacity=".08" clip-path="url(#cf-coverClip)"/>
-<path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="url(#cf-sheen)"/>
-<path d="M391 513 H1049 Q1055 513 1055 519 V943 Q1055 958 1040 958 H400 Q385 958 385 943 V519 Q385 513 391 513Z" fill="none" stroke="#fff" stroke-opacity=".10" stroke-width="1.5"/>
+<path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="url(#cf-cloth)"/>
+<rect x="384" y="512" width="672" height="34" fill="url(#cf-hinge)" clip-path="url(#cf-coverClip)"/>
+
+<path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="url(#cf-light)"/>
+<path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2.2"/>
+<path d="M392 515 H1048 Q1053 515 1053 520 V942 Q1053 956 1039 956 H401 Q387 956 387 942 V520 Q387 515 392 515Z" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2"/>
 </g>
-<g id="cf-gold-stars" fill="url(#cf-gold)">
+<g id="cf-gold-stars" filter="url(#cf-foil)" fill="url(#cf-gold)">
 <circle cx="500.4" cy="870.1" r="1.30"/>
 <circle cx="498.7" cy="897.4" r="0.90"/>
 <circle cx="876.0" cy="637.8" r="1.30"/>
@@ -698,7 +724,7 @@
 <path d="M715.5 900.0 L716.7 902.9 L719.8 903.2 L717.4 905.2 L718.2 908.2 L715.5 906.6 L712.9 908.2 L713.6 905.2 L711.2 903.2 L714.3 902.9Z"/>
 <path d="M439.4 852.1 Q439.8 856.7 444.4 857.1 Q439.8 857.5 439.4 862.1 Q439.0 857.5 434.4 857.1 Q439.0 856.7 439.4 852.1Z"/>
 <path d="M909.0 886.5 L910.6 890.3 L914.7 890.6 L911.6 893.3 L912.5 897.3 L909.0 895.2 L905.5 897.3 L906.5 893.3 L903.3 890.6 L907.4 890.3Z"/>
-</g><g id="cf-scorpius"><g id="cf-scorpius-lines" stroke="#d9b45e" stroke-width="1" stroke-linecap="round" opacity=".85" fill="none">
+</g><g id="cf-scorpius" filter="url(#cf-foil)"><g id="cf-scorpius-lines" stroke="#d9b45e" stroke-width="1" stroke-linecap="round" opacity=".85" fill="none">
 <path d="M1015.1 579.8 L1006.9 595.3"/>
 <path d="M1002.2 606.5 L996.4 625.0"/>
 <path d="M998.6 603.6 L967.1 620.5"/>
@@ -730,7 +756,7 @@
 <path d="M983.3 806.2 L984.7 809.6 L988.4 809.9 L985.6 812.4 L986.5 816.0 L983.3 814.0 L980.1 816.0 L981.0 812.4 L978.2 809.9 L981.9 809.6Z"/>
 <path d="M994.8 797.0 L995.7 799.2 L998.1 799.4 L996.3 801.0 L996.9 803.3 L994.8 802.1 L992.7 803.3 L993.3 801.0 L991.5 799.4 L993.9 799.2Z"/>
 </g></g>
-<g id="cf-title" font-family="Cormorant Garamond, Noto Serif KR, serif" font-weight="700" text-anchor="middle" fill="url(#cf-goldText)">
+<g id="cf-title" filter="url(#cf-foil)" font-family="Cormorant Garamond, Noto Serif KR, serif" font-weight="700" text-anchor="middle" fill="url(#cf-goldText)">
 <text x="721" y="775" font-size="84" letter-spacing="2">Heeju</text>
 <text x="721" y="868" font-size="84" letter-spacing="2">Portfolio</text>
 </g></svg></div>
@@ -744,13 +770,14 @@
 <linearGradient id="ak-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a52"/><stop offset="1" stop-color="#6e5140"/></linearGradient>
 <filter id="ak-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
 <filter id="ak-tiny" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.5"/></filter>
+<pattern id="ak-cloth" patternUnits="userSpaceOnUse" width="256" height="256"><image href="assets/bookcloth.jpg" width="256" height="256"/></pattern>
 <clipPath id="ak-coverClip"><rect x="384" y="86" width="672" height="900" rx="6"/></clipPath>
 <clipPath id="ak-pageClip"><rect x="416" y="110" width="608" height="858"/></clipPath>
 </defs>
 <rect id="ak-background" width="1440" height="1024" fill="#E6E6E4"/>
 <g id="ak-index-tabs-back"><g id="ak-tab-project-1"><rect x="944" y="646" width="139" height="40" rx="9" fill="#f5d27e"/><text x="1075" y="673" text-anchor="end" font-family="Cormorant Garamond, serif" font-size="22" font-weight="600" fill="#1c1c1c">Project 1</text></g><g id="ak-tab-project-2"><rect x="944" y="704" width="139" height="40" rx="9" fill="#dcaac6"/><text x="1075" y="731" text-anchor="end" font-family="Cormorant Garamond, serif" font-size="22" font-weight="600" fill="#1c1c1c">Project 2</text></g><g id="ak-tab-project-3"><rect x="944" y="762" width="139" height="40" rx="9" fill="#7f9e8c"/><text x="1075" y="789" text-anchor="end" font-family="Cormorant Garamond, serif" font-size="22" font-weight="600" fill="#1c1c1c">Project 3</text></g></g>
 <g id="ak-cover"><rect x="384" y="86" width="672" height="900" rx="6" fill="#102a52"/>
-<image x="384" y="86" width="672" height="900" preserveAspectRatio="xMidYMid slice" clip-path="url(#ak-coverClip)" href="assets/leather.jpg"/></g>
+<rect x="384" y="86" width="672" height="900" rx="6" fill="url(#ak-cloth)"/><rect x="384" y="86" width="672" height="900" rx="6" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2.2"/></g>
 <rect id="ak-page-white" x="400" y="100" width="640" height="872" fill="#fbfbfa"/>
 <g id="ak-page" clip-path="url(#ak-pageClip)">
 <rect x="416" y="110" width="608" height="858" fill="#ececea"/>
@@ -798,10 +825,11 @@
           <!-- 장 1: 앞 S02 아래 면(script.js가 그림 사본을 넣음) / 뒤 S03 PEEKY 위 면 -->
           <div class="page-leaf" id="leaf-1">
             <div class="page-face page-face--front" id="s02-bottom">
-              <!-- 인덱스 탭: 이 장(S02) 아래 가장자리에 붙어 함께 넘어감 -->
-              <div class="tab tab--about" aria-hidden="true"><span class="tab__text tab__text--open" lang="en">About me</span></div>
+              <!-- 인덱스(희주 12/11 참고 사진: 스티키 인덱스): 이 장 오른쪽 옆면에 붙어 바깥으로 튀어나옴. 장을 넘기면 붙은 자리 그대로 같이 넘어감 -->
+              <div class="itab itab--about" aria-hidden="true"><span class="itab__label" lang="en">About me</span></div>
             </div>
             <div class="page-face page-face--back">
+              <div class="itab itab--about itab--back" aria-hidden="true"><span class="itab__label" lang="en">About me</span></div>
               <!-- S03 PEEKY -->
               <section class="half half--top spread--s03" id="s03-top" aria-labelledby="s03-title" inert>
                 <p class="half__label" lang="en">Project 1</p>
@@ -818,8 +846,8 @@
           <!-- 장 2: 앞 S03 아래 면 / 뒤 S04 Salonnière 위 면 -->
           <div class="page-leaf" id="leaf-2">
             <div class="page-face page-face--front">
-              <!-- 인덱스 탭: 이 장 아래 가장자리에 붙어 함께 넘어감. 표지가 덮이면 번호만(REQ-07-01) -->
-              <div class="tab tab--p1"><button class="tab__btn" type="button" data-go="s03"><span class="tab__text tab__text--closed" aria-hidden="true">1</span><span class="tab__text tab__text--open" lang="en">Project 1</span></button></div>
+              <!-- 인덱스: 이 장 오른쪽 옆면에 붙어 함께 넘어감 -->
+              <div class="itab itab--p1" aria-hidden="true"><span class="itab__label" lang="en">Project 1</span></div>
               <div class="half half--bottom spread--s03" id="s03-bottom" inert>
                 <!-- 스티커 뒤로 살짝 엿보이는 작업 사진·메모(REQ-02-07 메모 문구는 희주가 적을 때까지 [입력 필요]) -->
                 <div class="peek peek--photo" aria-hidden="true"><span class="peek__img"></span></div>
@@ -833,6 +861,7 @@
               </div>
             </div>
             <div class="page-face page-face--back">
+              <div class="itab itab--p1 itab--back" aria-hidden="true"><span class="itab__label" lang="en">Project 1</span></div>
               <!-- S04 Salonnière -->
               <section class="half half--top spread--s04" id="s04-top" aria-labelledby="s04-title" inert>
                 <p class="half__label" lang="en">Project 2</p>
@@ -848,8 +877,8 @@
           </div>
           <!-- 마지막 아래 면: S04 -->
           <div class="page-last">
-            <!-- 인덱스 탭: 이 장 아래 가장자리에 붙어 함께 넘어감. 표지가 덮이면 번호만(REQ-07-01) -->
-              <div class="tab tab--p2"><button class="tab__btn" type="button" data-go="s04"><span class="tab__text tab__text--closed" aria-hidden="true">2</span><span class="tab__text tab__text--open" lang="en">Project 2</span></button></div>
+            <!-- 인덱스: 이 장 오른쪽 옆면에 붙어 함께 넘어감 -->
+              <div class="itab itab--p2" aria-hidden="true"><span class="itab__label" lang="en">Project 2</span></div>
             <div class="half half--bottom spread--s04" id="s04-bottom" inert>
                 <!-- 스티커 뒤로 살짝 엿보이는 작업 사진·메모(REQ-02-07 메모 문구는 희주가 적을 때까지 [입력 필요]) -->
                 <div class="peek peek--photo" aria-hidden="true"><span class="peek__img"></span></div>
@@ -867,7 +896,15 @@
           <div class="stack stack--upper" aria-hidden="true"></div>
           <div class="gutter" aria-hidden="true"></div>
           <!-- 3번 탭이 붙은 그 뒤의 빈 장들(글자 없음, 누를 수 없음) -->
-          <div class="page-rest" aria-hidden="true"><div class="tab tab--p3"></div></div>
+          <div class="page-rest" aria-hidden="true"><div class="itab itab--p3" aria-hidden="true"></div></div>
+          <!-- 인덱스 누르는 자리(REQ-02-01): 그림 인덱스 위에 겹침. 자리는 장이 넘어간 상태에 따라 script.js가 맞춤 -->
+          <nav class="tabnav" aria-label="장 이동">
+            <ul class="tabnav__list">
+              <li><button class="tabnav__btn" type="button" data-go="s02" lang="en">About me</button></li>
+              <li><button class="tabnav__btn" type="button" data-go="s03" lang="en">Project 1</button></li>
+              <li><button class="tabnav__btn" type="button" data-go="s04" lang="en">Project 2</button></li>
+            </ul>
+          </nav>
           <!-- 표지 뒤로 삐져나온 메모(REQ-07-01): 작업 장 메모와 같은 문구 -->
           <div class="cover-memo" aria-hidden="true"><span class="need">[입력 필요]</span></div>
           <!-- 제본 링: 모든 장 위에(script.js가 S02 그림의 링을 옮겨 옴) -->

@@ -103,11 +103,11 @@
 
   // 1) 책을 화면에 비율 그대로 맞춤(SVG 좌표 y 30~1000). 책 위 여백(y 30~86)에 직무 한 줄(REQ-01-05)
   //    가로는 책(x 384~1056)만 넣어, 폭이 좁은 화면에서 좌우 바탕을 줄이고 책을 더 크게(REQ-06-06). 탭은 아래로 튀어나옴
-  const VIEW = { x: 372, y: 30, w: 696, h: 1000 };  // 아래로 튀어나온 탭(~1024)까지
+  const VIEW = { x: 372, y: 30, w: 832, h: 1000 };  // 오른쪽 옆면으로 튀어나온 인덱스(~1196)까지
   const below = document.getElementById("below");
   const job = document.getElementById("job-line");
   function fit() {
-    const vw = document.documentElement.clientWidth;
+    const vw = document.querySelector(".stage").clientWidth;   // 스크롤바 자리를 뺀 실제 무대 폭
     const vh = window.innerHeight;
     const s = Math.min(vw / VIEW.w, vh / VIEW.h);
     // 높이에 맞춰질 땐 책(가운데 x 720)을 화면 가운데에, 탭이 화면 밖으로 나가지 않게
@@ -155,6 +155,10 @@
     s04: { els: [document.getElementById("s04-top"), document.getElementById("s04-bottom")] },
   };
   let current = null;
+  // 인덱스(장 오른쪽 옆면): 어느 장에 붙어 있는지(leaf 번호, null = 넘기지 않는 마지막 장)와 장 위 끝에서의 자리
+  const NAV = [["s02", 0, 40], ["s03", 1, 128], ["s04", null, 216]].map(([go, leaf, t]) => ({
+    btn: document.querySelector(`.tabnav__btn[data-go="${go}"]`), leaf, t,
+  }));
 
   function update() {
     const max = track.offsetHeight - window.innerHeight;
@@ -193,9 +197,11 @@
     // 장 넘김: 아래쪽에 있을 땐 먼저 넘길 장이 위, 위로 넘어가면 나중에 넘긴 장이 위
     const f = [seg(p, SEG.leaf1), seg(p, SEG.leaf2)];
     let flipped = 0;
+    const state = [];
     leaves.forEach((el, i) => {
       const deg = reduce.matches ? (f[i] >= 0.5 ? 180 : 0) : ease(f[i]) * 180;
       const curling = !reduce.matches && f[i] > 0 && f[i] < 1;
+      state[i] = { deg, curling };
       el.classList.toggle("is-curling", curling);
       if (curling) {
         el.style.setProperty("--angle", "0deg");
@@ -218,6 +224,15 @@
     scene.style.setProperty("--lower-n", String(leaves.length - flipped + 1));
     scene.style.setProperty("--upper-n", String(flipped));
 
+    // 인덱스 누르는 자리: 그 인덱스가 붙은 장이 넘어갔으면 위 장 쪽(거꾸로 붙은 자리), 아니면 아래 장 쪽.
+    // 장이 휘며 넘어가는 동안엔 잠깐 숨김
+    NAV.forEach(({ btn, leaf: li, t }) => {
+      const st = li === null ? { deg: 0, curling: false } : state[li];
+      btn.hidden = st.curling;
+      const y = st.deg >= 90 ? 512 - (t + 56) : 512 + t;
+      btn.style.setProperty("--y", `${y - 22}px`);
+    });
+
     // 지금 펼쳐져 멈춘 장만 누를 수 있음(넘기는 중엔 없음)
     let now = null;
     if (flip >= 1 && f[0] === 0) now = "s02";
@@ -233,6 +248,10 @@
         });
       });
       current = now;
+      NAV.forEach(({ btn }) => {
+        if (btn.dataset.go === now) btn.setAttribute("aria-current", "page");
+        else btn.removeAttribute("aria-current");
+      });
     }
     hint.style.opacity = p > 0.02 ? "0" : "1";
   }
@@ -274,7 +293,7 @@
     const max = track.offsetHeight - window.innerHeight;
     window.scrollTo({ top: max * ((SEG.rise[1] + SEG.leaf1[0]) / 2), behavior: reduce.matches ? "auto" : "smooth" });
   });
-  const STOP = { s03: (SEG.leaf1[1] + SEG.leaf2[0]) / 2, s04: (SEG.leaf2[1] + 1) / 2 };
+  const STOP = { s02: (SEG.rise[1] + SEG.leaf1[0]) / 2, s03: (SEG.leaf1[1] + SEG.leaf2[0]) / 2, s04: (SEG.leaf2[1] + 1) / 2 };
   document.querySelectorAll("[data-go]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const max = track.offsetHeight - window.innerHeight;
