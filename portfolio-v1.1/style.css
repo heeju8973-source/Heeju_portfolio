@@ -766,12 +766,20 @@ body {
   transform: rotate(-1.5deg);
 }
 /* 장 앞면 기준 자리(장 위 끝에서 아래로). 뒷면은 넘어간 뒤 같은 인덱스가 보일 자리(장면 y + 28) */
-.itab--about { --t: 40px;  --c: #d8a7a2; --shape: polygon(0 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 0 100%); }
-.itab--p1    { --t: 128px; --c: #e6d08f; --shape: inset(0 round 0 28px 28px 0); }
-.itab--p2    { --t: 216px; --c: #b9a8cf; --shape: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%); }
-.itab--p3    { --t: 304px; --c: #a3b8a2; width: 124px; --shape: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%); }
+/* 모양은 모두 둥근 끝 하나로 통일(희주 12/11: Project 1 모양) */
+.itab { --shape: inset(0 round 0 28px 28px 0); }
+.itab--about { --t: 40px;  --c: #d8a7a2; }
+.itab--p1    { --t: 128px; --c: #e6d08f; }
+.itab--p2    { --t: 216px; --c: #b9a8cf; }
+.itab--p3    { --t: 304px; --c: #a3b8a2; width: 124px; }
 .itab--about.itab--back { --t: 444px; }
 .itab--p1.itab--back    { --t: 356px; }
+/* 넘긴 장의 인덱스(희주 12/11 물리법칙): 장과 함께 위아래로 뒤집혀 뒷면이 보임.
+   종이에 붙은 끈적한 부분은 장 아래로 숨어 안 보이고, 종이 밖으로 나온 부분만 보임.
+   글씨는 앞면에 쓴 것이 필름 너머로 비쳐 위아래가 뒤집힌 채 흐리게 보임 */
+.itab--back { left: 1040px; width: 156px; }
+.itab--back::before { opacity: 0.86; }
+.itab--back .itab__label { left: 22px; right: 18px; transform: scaleY(-1) rotate(1.5deg); opacity: 0.38; }
 
 /* 누르는 자리: 책 바깥으로 튀어나온 부분 위 */
 .tabnav__list { margin: 0; padding: 0; list-style: none; }
@@ -832,4 +840,3 @@ body {
 }
 .stack--lower { height: calc(6px + var(--lower-n, 3) * 3px); }
 .stack--upper { height: calc(var(--upper-n, 0) * 4px); }
-.itab--about .itab__label { left: 60px; right: 24px; }   /* 제비꼬리 끝에 글자가 걸리지 않게 */
