@@ -1,0 +1,617 @@
+/* Heeju Portfolio v1.1 (12/11): 요구사항·기능명세(REQ-01~07) 기준. diary/ 버전에서 시작 */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --color-bg: #e6e6e4;          /* 바탕: 라이트 그레이(희주 결정) */
+  --color-text: #1b2330;
+  --color-navy: #1f3a5f;
+  --color-card: #dce4f2;        /* 팝업 카드(희주 디자인) */
+  --color-focus: #1f3a5f;       /* 초점 윤곽선 남색(REQ-06-01) */
+  --font-serif-en: "Cormorant Garamond", "Noto Serif KR", serif;
+  --font-serif-ko: "Noto Serif KR", serif;
+}
+
+html, body { margin: 0; }
+/* 스크롤바 자리를 늘 비워 둠: 팝업으로 스크롤을 잠가도 책이 옆으로 밀리지 않음 */
+html { scrollbar-gutter: stable; }
+/* 팝업이 떠 있는 동안 뒤 페이지 스크롤 잠금(펼친 장 그대로, script.js openPopup) */
+html.is-popup-open { overflow: hidden; }
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-serif-ko);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* 스크롤 길이 동안 무대는 화면에 고정(바탕은 그대로) */
+.track { height: 1000svh; }  /* 표지 + 장 2번 넘김 */
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* 무대 안은 SVG와 같은 1440×1024 좌표. 화면 크기에 맞춰 통째로 비율 유지 축소/확대(script.js) */
+.scene {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 1024px;
+  transform-origin: 0 0;
+  transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(var(--s, 1));
+  perspective: 2600px;
+  perspective-origin: 720px 512px;
+}
+
+.layer, .art { position: absolute; left: 0; top: 0; width: 1440px; height: 1024px; }
+.art { display: block; overflow: visible; }
+
+/* 각 SVG의 회색 바탕 판은 숨김(바탕은 body 색) */
+[id$="-background"] { display: none; }
+
+/* 1) 아래 장: 제본선(표지 윗변 y=512) 아래만 보임. 위쪽은 넘어간 표지 뒷면이 같은 그림을 보여 줌 */
+.layer--base { clip-path: inset(512px 0 0 0); }
+/* 인덱스 탭은 표지가 열리면서 나타남(덮인 표지에는 탭이 없는 희주 디자인) */
+/* 그림 속 인덱스 탭은 숨김: 누를 수 있는 HTML 탭(.tabs)으로 대신함(REQ-02-01) */
+#ab-index-tabs-back, #ab-index-tabs-front { display: none; }
+
+/* 2) 덮인 책의 두께: 그림자·뒤표지·속지 단면만 남김 */
+.layer--under #cu-front-cover,
+.layer--under #cu-gold-stars,
+.layer--under #cu-scorpius,
+.layer--under #cu-title { display: none; }
+.layer--under { opacity: var(--under, 1); z-index: 25; pointer-events: none; }
+
+/* 3) 앞표지 한 장: 위 변을 축으로 회전 */
+.leaf {
+  position: absolute;
+  left: 0;
+  top: 512px;
+  width: 1440px;
+  height: 474px;
+  transform-origin: 50% 0;
+  transform: rotateX(var(--angle, 0deg));
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.face--front .art { top: -512px; }
+.face--back { transform: rotateX(180deg); }
+.face--back .art { top: -38px; }
+/* 앞표지 면에는 표지 판만(그림자·속지는 2번 층) */
+.face--front #cf-shadow,
+.face--front #cf-back-cover,
+.face--front #cf-page-block,
+.face--front path[stroke="#cdc4af"] { display: none; }
+/* 넘어가는 동안 빛이 비스듬해지며 어두워짐 */
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0a1022;
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+.face--front::after { clip-path: inset(0 384px 27px 384px round 0 0 16px 16px); }
+.face--back::after { clip-path: inset(0 384px 0 384px); opacity: var(--shade-back, 0); }
+
+/* 표지 별: 크리스마스 트리 불빛처럼 제각각 반짝임(script.js가 별마다 빠르기·시작 시점을 다르게 줌) */
+#cf-gold-stars, #cf-scorpius-stars { filter: drop-shadow(0 0 2.5px rgba(255, 214, 128, 0.75)); }
+.tw { animation: twinkle var(--dur, 2.4s) ease-in-out var(--del, 0s) infinite; }
+.tw--big {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: twinkle-big;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+@keyframes twinkle-big {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  45% { opacity: 0.45; transform: scale(0.72); }
+  55% { opacity: 1; transform: scale(1.18); }
+}
+
+/* 큰 사진: 아래 가운데를 축으로 흔들흔들(두 장에 나뉜 사진이 같이 움직임) */
+#ab-photo-main, #ab-photo-main-shadow, #ak-photo-main, #ak-photo-main-shadow,
+#p1-photo-main, #p1-photo-main-shadow {
+  transform-box: view-box;
+  transform-origin: 845px 1010px;
+  animation: sway 3.4s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from { transform: rotate(-1.6deg); }
+  to { transform: rotate(1.6deg); }
+}
+
+/* 펼친 뒤 글자가 아래에서 위로 올라옴(script.js가 --rise 0→1) */
+.rise {
+  transform: translateY(calc((1 - var(--rise, 1)) * 46px));
+  opacity: var(--rise, 1);
+}
+
+/* 사진 누르는 자리 */
+.photo-hit {
+  position: absolute;
+  z-index: 45;
+  left: 640px;
+  top: 250px;
+  width: 384px;
+  height: 718px;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  cursor: pointer;
+}
+.photo-hit:focus-visible { outline: 6px solid var(--color-focus); outline-offset: 4px; }
+
+.scroll-hint {
+  position: absolute;
+  left: 50%;
+  top: 24svh;                  /* 덮인 책 위 빈자리 */
+  margin: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-serif-en);
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #4a4f57;              /* 바탕 위 6.9:1 */
+  transition: opacity 0.3s;
+}
+
+/* 이력 팝업(희주 디자인): 뒤 화면 흐림 + 연한 하늘색 둥근 카드, 왼쪽 위 About Me */
+.career {
+  width: min(580px, 92vw);
+  height: min(808px, 88svh);
+  padding: 64px 46px 48px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--color-card);
+  color: var(--color-text);
+  overflow: auto;
+  overscroll-behavior: contain;  /* 팝업 안 스크롤이 끝까지 가도 뒤 페이지로 넘어가지 않음 */
+  box-shadow: 0 20px 60px rgba(20, 24, 32, 0.25);
+}
+.career::backdrop {
+  background: rgba(70, 72, 70, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+/* 뿅: 작게 시작해 살짝 튀어 오름 */
+.career[open] { animation: pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+.career[open]::backdrop { animation: fade 0.3s ease both; }
+@keyframes pop {
+  from { opacity: 0; transform: translateY(60px) scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade { from { opacity: 0; } }
+
+.career__title {
+  margin: 0 0 32px;
+  font-family: var(--font-serif-en);
+  font-weight: 500;
+  font-size: 1.5rem;
+}
+.career__close {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.career__close:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.career__list { margin: 0; display: flex; flex-direction: column; gap: 20px; }
+.career__row { display: flex; flex-direction: column; gap: 4px; }
+.career__list dt { font-weight: 700; font-size: 0.9375rem; color: var(--color-navy); }
+.career__list dd { margin: 0; font-size: 1rem; line-height: 1.6; }
+.career__list .todo { color: #4a5568; }  /* 카드 위 5.9:1 */
+.career__list a { color: var(--color-navy); }
+.career__list a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+/* 움직임 줄이기: 반짝임·흔들림 끔, 표지는 회전 대신 서서히 사라짐, 글자는 제자리 */
+@media (prefers-reduced-motion: reduce) {
+  .tw, .tw--big, #ab-photo-main, #ab-photo-main-shadow, #ak-photo-main, #ak-photo-main-shadow,
+  #p1-photo-main, #p1-photo-main-shadow, .work-sticker, .is-arrived .open-sticker { animation: none; }
+  .rise { transform: none; }
+  .career[open], .career[open]::backdrop { animation: none; }
+}
+
+/* ===== 12/11 작업 장(S03 PEEKY, S04 향수 브랜드 과제): PC·태블릿·모바일 공통 인터랙션만 =====
+   누르기(클릭·탭)·스크롤·키보드만 씀. 호버·스와이프·기울이기 같은 기기 전용 동작은 쓰지 않음.
+   장 한 장(page-leaf)은 제본선(y=512)을 축으로 넘어감. 앞면 = 이전 장 아래 면, 뒷면 = 다음 장 위 면. */
+.page-leaf, .page-last {
+  position: absolute;
+  left: 0;
+  top: 512px;
+  width: 1440px;
+  height: 460px;              /* 아래 면 종이 높이(512~972) */
+}
+.page-leaf {
+  transform-origin: 50% 0;
+  transform: rotateX(var(--angle, 0deg));
+  transform-style: preserve-3d;
+  pointer-events: none;
+  opacity: var(--pages, 0);   /* 표지가 열리기 시작하면 보임 */
+}
+.page-last { z-index: 15; pointer-events: none; opacity: var(--pages, 0); }
+.page-face {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 400px 0 400px);   /* 종이(x 400~1040)만 */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.page-face--back { transform: rotateX(180deg); }
+.page-face--front .art { top: -512px; }
+/* 넘어가는 동안 종이가 비스듬해지며 살짝 어두워짐 */
+.page-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0a1022;
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+
+/* 제본 링: 모든 장 위. 표지가 덮여 있는 동안은 제본선 아래쪽만 */
+.rings {
+  position: absolute; left: 0; top: 0; width: 1440px; height: 1024px;
+  z-index: 30; pointer-events: none; overflow: visible;
+  clip-path: inset(var(--rings-top, 512px) 0 0 0);
+}
+
+/* 위·아래 면(종이) */
+.half {
+  position: absolute;
+  left: 400px;
+  width: 640px;
+  background: #fbfbfa;
+  pointer-events: auto;
+}
+.half--top { top: 48px; height: 412px; padding: 26px 52px 0; display: flex; flex-direction: column; gap: 10px; }
+.half--bottom, .page-last .half { top: 0; height: 460px; }
+.half::before {                       /* 안쪽 종이 결(S02와 같은 회색 판) */
+  content: "";
+  position: absolute;
+  inset: 10px 16px 4px;
+  background: #ececea;
+  pointer-events: none;
+}
+.half--top::before { inset: 10px 16px 0; }
+.half > * { position: relative; }
+
+/* 장마다 포인트 색 하나: 인덱스 탭 색을 그대로 씀(Project 1 노랑, Project 2 분홍) */
+.spread--s03 { --point: #f5d27e; }
+.spread--s04 { --point: #dcaac6; }
+
+.half__label {
+  margin: 0;
+  align-self: flex-start;
+  padding: 6px 18px;
+  border-radius: 9px;
+  background: var(--point);
+  font-family: var(--font-serif-en);
+  font-weight: 600;
+  font-size: 24px;
+  color: #1c1c1c;
+}
+.spread--s04 .half__label { align-self: flex-end; }
+
+/* 브랜드 네임 + 손글씨 화살표(네임을 가리킴). 배치는 장마다 다르게 */
+.name-row { display: flex; align-items: center; gap: 12px; }
+.spread--s04 .name-row { flex-direction: row-reverse; }
+.name-row__title { margin: 0; }
+.brand-name {
+  min-height: 96px;            /* 폰(약 0.5배)에서도 44px 이상 */
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  font-family: "Abril Fatface", var(--font-serif-ko);
+  font-weight: 400;
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: 4px;
+  color: var(--color-navy);
+  cursor: pointer;
+}
+
+.brand-name:focus-visible,
+.work-sticker:focus-visible { outline: 8px solid var(--color-focus); outline-offset: 6px; }
+.hand-arrow {
+  flex: none;
+  width: 104px;
+  height: 58px;
+  fill: none;
+  stroke: var(--color-navy);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 엿보이는 작업 사진·메모(대표 스티커 뒤) */
+.peek {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 14px 18px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(20, 24, 32, 0.18);
+}
+.peek__img { flex: 1; background: #cfd3d8; }
+.peek__note { margin: 0; font-size: 15px; line-height: 1.3; color: #4a5568; }   /* 흰 종이 위 7.5:1 */
+.peek--memo {
+  justify-content: flex-end;
+  background: repeating-linear-gradient(#fffdf6 0 31px, #c9d6e8 31px 33px);
+}
+.spread--s03 .peek--memo .peek__note,
+.spread--s04 .peek--photo .peek__note { text-align: right; }
+.spread--s03 .peek--photo { left: 60px;  top: 120px; width: 210px; height: 250px; transform: rotate(-11deg); }
+.spread--s03 .peek--memo  { left: 410px; top: 150px; width: 190px; height: 230px; transform: rotate(8deg); }
+.spread--s04 .peek--photo { left: 440px; top: 104px; width: 176px; height: 240px; transform: rotate(9deg); }
+.spread--s04 .peek--memo  { left: 150px; top: 230px; width: 200px; height: 200px; transform: rotate(-7deg); }
+
+/* 대표 이미지 스티커: 흰 테두리, 살짝 기울어 천천히 흔들림 */
+.work-sticker {
+  position: absolute;
+  display: flex;
+  padding: 14px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(20, 24, 32, 0.22);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: 50% 0;
+  animation: sticker-sway 4.2s ease-in-out infinite alternate;
+}
+.spread--s03 .work-sticker { left: 170px; top: 96px; width: 300px; height: 330px; --tilt: -4deg; }
+.spread--s04 .work-sticker { left: 250px; top: 84px; width: 290px; height: 320px; --tilt: 3deg; }
+@keyframes sticker-sway {
+  from { transform: rotate(calc(var(--tilt, 0deg) - 1.2deg)); }
+  to { transform: rotate(calc(var(--tilt, 0deg) + 1.2deg)); }
+}
+.work-sticker__img {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--point);
+  font-family: var(--font-serif-ko);
+  font-size: 24px;
+  color: #1b2330;
+}
+.work-sticker__img .need { border-color: #1b2330; color: #1b2330; }
+
+/* OPEN 스티커: 모든 작업 장에 같은 모양·같은 자리(대표 스티커 오른쪽 위) */
+.open-sticker {
+  position: absolute;
+  right: -34px;
+  top: -30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  border: 7px solid #fff;
+  border-radius: 50%;
+  background: var(--color-navy);
+  box-shadow: 0 3px 8px rgba(20, 24, 32, 0.3);
+  font-family: "Abril Fatface", serif;
+  font-size: 26px;
+  letter-spacing: 2px;
+  color: #fff;                 /* 남색 위 11:1 */
+  transform: rotate(12deg);
+}
+/* 장이 펼쳐질 때 한 번만 톡 튐(계속 움직이지 않음) */
+.is-arrived .open-sticker { animation: open-pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.15s 1 both; }
+@keyframes open-pop {
+  0% { transform: rotate(12deg) scale(1); }
+  40% { transform: rotate(4deg) scale(1.25); }
+  100% { transform: rotate(12deg) scale(1); }
+}
+
+/* 작업 상세 팝업(9칸): 이력 팝업과 같은 카드 */
+/* 내용이 길어 스크롤해도 닫기 버튼은 위에 붙어 있음 */
+.work .career__close { position: sticky; top: -48px; display: block; margin: -48px -30px 0 auto; z-index: 1; background: var(--color-card); }
+.work__list { display: flex; flex-direction: column; gap: 20px; }
+.work__row { display: flex; flex-direction: column; gap: 4px; }
+.work__row h3 { margin: 0; font-weight: 700; font-size: 0.9375rem; color: var(--color-navy); }
+.work__row p { margin: 0; font-size: 1rem; line-height: 1.6; }
+
+/* 움직임 줄이기(작업 장): 스티커 흔들림·OPEN 톡 끔. 장 넘김은 script.js가 회전 없이 바로 바꿈 */
+@media (prefers-reduced-motion: reduce) {
+  .work-sticker, .is-arrived .open-sticker { animation: none; }
+}
+
+/* ===== v1.1 명세 반영 ===== */
+/* 빈 칸 표시(REQ-03-04): 점선 상자 안 [입력 필요] */
+.need {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 2px dashed #4a5568;
+  border-radius: 6px;
+  color: #4a5568;               /* 종이·카드 위 5.9:1 이상 */
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+/* 작업 장 위 면: 키워드·한 줄 요약·짧은 정보 띠(REQ-02-04~06) */
+.keywords { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.spread--s04 .keywords { justify-content: flex-end; }
+.keywords li {
+  padding: 4px 14px;
+  border: 2px solid var(--color-navy);
+  border-radius: 999px;
+  font-size: 18px;
+  color: var(--color-navy);
+}
+.summary { margin: 0; font-size: 19px; line-height: 1.45; color: #1b2330; word-break: keep-all; }
+.spread--s04 .summary { text-align: right; }
+.band {
+  margin: 0;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-top: 2px solid var(--point);
+  border-bottom: 2px solid var(--point);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.band__item { display: flex; gap: 10px; }
+.band dt { flex: none; width: 68px; font-weight: 700; color: var(--color-navy); }
+.band dd { margin: 0; color: #1b2330; }
+
+/* 인덱스 탭(REQ-02-01, REQ-07-01): 책 오른쪽으로 튀어나온 세로 탭. 표지가 덮이면 번호만, 펼치면 글자 */
+.tabs { position: absolute; left: 1018px; top: 528px; width: 96px; z-index: 20; }  /* 낮은 화면(약 0.46배)에서도 44px 이상 */
+.tabs__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.tab { display: flex; height: 128px; border-radius: 0 12px 12px 0; }
+.tab--about { height: 124px; background: #f59a9a; }
+.tab--p1 { background: #f5d27e; }
+.tab--p2 { background: #dcaac6; }
+.tab--p3 { height: 40px; background: #7f9e8c; }
+.tab__btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 0 36px;          /* 왼쪽은 종이 가장자리에 겹친 부분 */
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.tab--about { align-items: center; justify-content: center; padding-left: 36px; }
+.tab__text {
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif-en);
+  font-weight: 700;
+  font-size: 28px;              /* 휴대폰 세로(약 0.52배)에서 14px 이상(REQ-06-06) */
+  color: #1c1c1c;
+}
+.tab__text--closed { writing-mode: horizontal-tb; }
+.tab__text--open, .is-open .tab__text--closed { display: none; }
+.is-open .tab__text--open { display: inline; }
+.tab__btn:focus-visible { outline: 8px solid var(--color-focus); outline-offset: 2px; }
+
+/* 표지 뒤로 삐져나온 메모(REQ-07-01): 표지가 열리면 사라짐 */
+.cover-memo {
+  position: absolute;
+  left: 800px;
+  top: 440px;
+  width: 190px;
+  height: 140px;
+  padding: 12px 14px;
+  z-index: 35;
+  background: repeating-linear-gradient(#fffdf6 0 27px, #c9d6e8 27px 29px);
+  box-shadow: 0 2px 6px rgba(20, 24, 32, 0.18);
+  transform: rotate(6deg);
+  font-size: 18px;
+  opacity: var(--under, 1);
+  pointer-events: none;
+}
+
+/* 지원 직무 한 줄(REQ-01-05): 책 크기는 그대로 두고 책 위 여백 가운데(희주 12/11). 자리는 script.js가 맞춤 */
+.job-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--job-top, 4svh);
+  margin: 0;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: var(--font-serif-en);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: var(--color-navy);      /* 바탕 위 9.6:1 */
+  opacity: var(--below, 0);
+  pointer-events: none;
+}
+/* 휴대폰 세로 전용 소개 문장: 그림 속 소개 문장이 6px 정도로 작아져, 책 아래 빈자리에 15px로 한 번 더(REQ-06-06) */
+.below {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--below-top, 90svh);
+  margin: 0 auto;
+  max-width: 34em;
+  padding: 0 20px;
+  text-align: center;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  word-break: keep-all;
+  color: var(--color-text);
+  opacity: var(--below, 0);
+  pointer-events: none;
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .below { display: block; }
+}
+
+/* 작업 상세 팝업: 한 줄 요약·정보 띠·링크 줄(REQ-03) */
+.work .career__title { margin-bottom: 8px; }
+.career { word-break: keep-all; }
+.work__summary { margin: 0 0 20px; font-size: 1rem; line-height: 1.6; }
+.work-band {
+  margin: 0 0 28px;
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid rgba(31, 58, 95, 0.3);
+  border-bottom: 1px solid rgba(31, 58, 95, 0.3);
+}
+.work-band__item { display: flex; gap: 12px; font-size: 0.9375rem; line-height: 1.5; }
+.work-band dt { flex: none; width: 4.5em; font-weight: 700; color: var(--color-navy); }
+.work-band dd { margin: 0; }
+.work__link { margin: 32px 0 0; padding-top: 16px; border-top: 1px solid rgba(31, 58, 95, 0.3); font-weight: 700; color: var(--color-navy); }
+
+/* 이력 팝업 이름·항목 */
+.career__name { margin: -20px 0 28px; font-weight: 700; color: var(--color-navy); }
+.career__list dd p { margin: 0; }
+.career__item + .career__item, .career__sub + .career__item { margin-top: 8px; }
+.career__sub { font-size: 0.9375rem; color: #4a5568; }
+
+/* 표지 누르는 자리(희주 12/11): 덮인 표지 위, 다 열리면 숨김 */
+.cover-hit {
+  position: absolute;
+  left: 384px;
+  top: 512px;
+  width: 672px;
+  height: 447px;
+  z-index: 45;
+  padding: 0;
+  border: 0;
+  border-radius: 6px 6px 16px 16px;
+  background: transparent;
+  cursor: pointer;
+}
+.cover-hit:focus-visible { outline: 8px solid var(--color-focus); outline-offset: 6px; }
