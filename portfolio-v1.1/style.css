@@ -758,8 +758,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Nanum Pen Script", var(--font-serif-ko);
-  font-size: 30px;              /* 휴대폰 세로(약 0.56배)에서 약 17px */
+  font-family: "Gaegu", var(--font-serif-ko);   /* 희주 12/11 선택(3-B) */
+  font-weight: 700;
+  font-size: 27px;              /* 휴대폰 세로(약 0.55배)에서 약 15px */
   line-height: 1;
   white-space: nowrap;
   color: #2a2724;
