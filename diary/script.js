@@ -1,4 +1,5 @@
-// HEEJU DIARY 시안: 화면 맞춤, 표지 넘김(스크롤), 글자 올라옴, 별 반짝임, 사진 팝업
+// HEEJU DIARY: 화면 맞춤, 표지·장 넘김(스크롤), 글자 올라옴, 별 반짝임, 사진·작업 팝업
+// 12/11: PC·태블릿·모바일 공통 인터랙션만(누르기·스크롤·키보드). 호버 동작은 뺌.
 (() => {
   const scene = document.getElementById("scene");
   const leaf = document.getElementById("leaf");
@@ -7,6 +8,27 @@
   const hint = document.getElementById("scroll-hint");
   const dialog = document.getElementById("career");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const leaves = [document.getElementById("leaf-1"), document.getElementById("leaf-2")];
+  const rings = document.getElementById("rings");
+
+  // 0) 12/11 작업 장 준비
+  //    S02 아래 면을 장 1 앞면에 옮겨 그리기 위해 S02 그림을 복사(id 앞머리 ab- → p1-).
+  //    복사본에서 가죽 표지·인덱스 탭·링은 지움(책 몸통과 탭은 바탕 층, 링은 모든 장 위에 따로 둠).
+  const baseSvg = document.querySelector(".layer--base svg");
+  const copy = baseSvg.cloneNode(true);
+  copy.querySelectorAll("*").forEach((el) => {
+    for (const a of Array.from(el.attributes)) {
+      if (a.name === "id") el.id = a.value.replace(/^ab-/, "p1-");
+      else if (a.value.includes("#ab-")) el.setAttribute(a.name, a.value.split("#ab-").join("#p1-"));
+    }
+  });
+  ["p1-background", "p1-cover", "p1-index-tabs-back", "p1-index-tabs-front", "p1-page-rings"].forEach((id) => {
+    const el = copy.querySelector(`#${id}`);
+    if (el) el.remove();
+  });
+  document.getElementById("s02-bottom").appendChild(copy);
+  rings.appendChild(baseSvg.querySelector("#ab-page-rings").cloneNode(true));
+  baseSvg.querySelector("#ab-page-rings").setAttribute("visibility", "hidden");
 
   // 1) 책이 보이는 창(SVG 좌표 x 340~1100, y 30~1000)을 화면 가운데에 비율 그대로 맞춤
   const VIEW = { x: 340, y: 30, w: 760, h: 970 };
@@ -32,7 +54,7 @@
   const riseGroups = [
     ["name", 0.0], ["email-bar", 0.12], ["designer", 0.24], ["heeju-big", 0.34], ["date", 0.44],
   ].map(([id, delay]) => ({
-    els: [document.getElementById(`ab-${id}`), document.getElementById(`ak-${id}`)].filter(Boolean),
+    els: ["ab", "ak", "p1"].map((k) => document.getElementById(`${k}-${id}`)).filter(Boolean),
     delay,
   }));
   riseGroups.forEach((g) => g.els.forEach((el) => el.classList.add("rise")));
@@ -40,11 +62,20 @@
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
-  // 스크롤 진행: 0~0.5 표지 넘김, 0.5~0.9 글자 올라옴, 나머지는 머묾
+  // 스크롤 진행(전체 0~1): 표지 넘김 → 글자 올라옴 → S02 머묾 → 장 1 넘김(S03) → 머묾 → 장 2 넘김(S04) → 머묾
+  const SEG = { cover: [0, 0.16], rise: [0.16, 0.28], leaf1: [0.38, 0.54], leaf2: [0.68, 0.84] };
+  const seg = (p, [a, b]) => clamp((p - a) / (b - a));
+  const spreads = {
+    s02: { els: [hit] },
+    s03: { els: [document.getElementById("s03-top"), document.getElementById("s03-bottom")] },
+    s04: { els: [document.getElementById("s04-top"), document.getElementById("s04-bottom")] },
+  };
+  let current = null;
+
   function update() {
     const max = track.offsetHeight - window.innerHeight;
     const p = max > 0 ? clamp(window.scrollY / max) : 1;
-    const flip = clamp(p / 0.5);
+    const flip = seg(p, SEG.cover);
     if (reduce.matches) {
       leaf.style.opacity = String(1 - flip);
       scene.style.setProperty("--angle", "0deg");
@@ -58,15 +89,42 @@
     scene.style.setProperty("--shade-back", (Math.sin(a) * 0.35).toFixed(3));
     scene.style.setProperty("--under", (1 - clamp(flip * 2)).toFixed(3));
     scene.style.setProperty("--tabs", clamp((flip - 0.6) / 0.4).toFixed(3));
+    scene.style.setProperty("--pages", flip > 0 ? "1" : "0");
+    // 표지가 반을 넘기 전에는 표지(앞)가 위, 넘긴 뒤에는 넘어간 장들이 그 위에 쌓임
+    leaf.style.zIndex = flip < 0.5 ? "40" : "10";
+    scene.style.setProperty("--rings-top", flip < 0.5 ? "512px" : "0px");
 
-    const t = clamp((p - 0.5) / 0.4);
+    const t = seg(p, SEG.rise);
     riseGroups.forEach((g) => {
       const r = reduce.matches ? (flip >= 1 ? 1 : 0) : ease(clamp((t - g.delay) / 0.5));
       g.els.forEach((el) => el.style.setProperty("--rise", r.toFixed(3)));
     });
 
-    const open = flip >= 1;
-    hit.hidden = !open;
+    // 장 넘김: 아래쪽에 있을 땐 먼저 넘길 장이 위, 위로 넘어가면 나중에 넘긴 장이 위
+    const f = [seg(p, SEG.leaf1), seg(p, SEG.leaf2)];
+    leaves.forEach((el, i) => {
+      const deg = reduce.matches ? (f[i] >= 0.5 ? 180 : 0) : ease(f[i]) * 180;
+      el.style.setProperty("--angle", `${deg.toFixed(2)}deg`);
+      el.style.setProperty("--shade", reduce.matches ? "0" : (Math.sin(ease(f[i]) * Math.PI) * 0.35).toFixed(3));
+      el.style.zIndex = deg < 90 ? String(19 - i) : String(11 + i);
+    });
+
+    // 지금 펼쳐져 멈춘 장만 누를 수 있음(넘기는 중엔 없음)
+    let now = null;
+    if (flip >= 1 && f[0] === 0) now = "s02";
+    else if (f[0] >= 1 && f[1] === 0) now = "s03";
+    else if (f[1] >= 1) now = "s04";
+    if (now !== current) {
+      Object.entries(spreads).forEach(([key, sp]) => {
+        sp.els.forEach((el) => {
+          if (el === hit) el.hidden = key !== now;
+          else el.inert = key !== now;
+          // 장이 펼쳐질 때 한 번만 반응(OPEN 스티커가 톡)
+          el.classList.toggle("is-arrived", key === now);
+        });
+      });
+      current = now;
+    }
     hint.style.opacity = p > 0.02 ? "0" : "1";
   }
 
@@ -84,13 +142,21 @@
     });
   });
 
-  // 사진 누르면 이력 팝업이 뿅. Esc·닫기·바깥 누르면 닫히고 초점은 사진으로 돌아감
-  hit.addEventListener("click", () => openPopup(dialog));
-  hit.addEventListener("pointerenter", () => scene.classList.add("is-photo-hover"));
-  hit.addEventListener("pointerleave", () => scene.classList.remove("is-photo-hover"));
-  dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener("close", () => hit.focus());
+  // 누르면(클릭·탭·Enter) 팝업이 뿅. Esc·닫기·바깥 누르면 닫히고 초점은 누른 자리로 돌아감
+  let opener = null;
+  function openFrom(btn, d) {
+    opener = btn;
+    openPopup(d);
+  }
+  hit.addEventListener("click", () => openFrom(hit, dialog));
+  document.querySelectorAll("[data-open]").forEach((btn) => {
+    btn.addEventListener("click", () => openFrom(btn, document.getElementById(btn.dataset.open)));
+  });
+  document.querySelectorAll("dialog").forEach((d) => {
+    d.querySelector("[data-close]").addEventListener("click", () => d.close());
+    d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+    d.addEventListener("close", () => { if (opener) opener.focus(); });
+  });
 
   fit();
   update();

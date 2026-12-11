@@ -15,14 +15,17 @@
 
     <!-- 스크롤 길이: 표지 넘김 → 글자 올라옴. 화면(무대)은 그 동안 고정 -->
     <div class="track">
-      <section class="stage" aria-labelledby="about-title">
-        <h2 id="about-title" class="sr-only">About me</h2>
+      <div class="stage">
+        <!-- S02 About me -->
+        <section class="sr-only" aria-labelledby="about-title">
+        <h2 id="about-title">About me</h2>
         <!-- 화면 읽기용 소개(그림 속 글자와 같은 내용) -->
-        <div class="sr-only">
+        <div>
           <p>HEEJU. 형태와 여백을 읽고, 받는 사람이 편하게 쓰도록 작은 것까지 챙겨 만드는 디자이너입니다.</p>
           <p>Designer, November 2002.</p>
           <p>이메일 hahaheehee482@gmail.com</p>
         </div>
+        </section>
 
         <div class="scene" id="scene">
           <!-- 1) 펼친 About me 아래 장(제본선 아래) -->
@@ -786,6 +789,64 @@
 <g id="ak-index-tabs-front"><g id="ak-tab-about-me"><rect x="944" y="588" width="139" height="40" rx="9" fill="#f59a9a"/><text x="1075" y="615" text-anchor="end" font-family="Cormorant Garamond, serif" font-size="22" font-weight="600" fill="#1c1c1c">About me</text></g></g>
 </svg></div>
           </div>
+
+          <!-- 작업 장(공통 인터랙션만: 누르기·스크롤·키보드). 장 한 장 = 앞면(이전 장 아래 면) + 뒷면(다음 장 위 면) -->
+          <!-- 장 1: 앞 S02 아래 면(script.js가 그림 사본을 넣음) / 뒤 S03 PEEKY 위 면 -->
+          <div class="page-leaf" id="leaf-1">
+            <div class="page-face page-face--front" id="s02-bottom"></div>
+            <div class="page-face page-face--back">
+              <!-- S03 PEEKY -->
+              <section class="half half--top spread--s03" id="s03-top" aria-labelledby="s03-title" inert>
+                <p class="half__label" lang="en">Project 1</p>
+                <div class="name-row">
+                  <h2 class="name-row__title" id="s03-title"><button class="brand-name" type="button" data-open="work-s03" aria-haspopup="dialog" lang="en">PEEKY</button></h2>
+                  <svg class="hand-arrow" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><path d="M10 62 C 42 80, 90 78, 134 40" /><path d="M108 32 L 136 38 L 138 66" /></svg>
+                </div>
+              </section>
+            </div>
+          </div>
+          <!-- 장 2: 앞 S03 아래 면 / 뒤 S04 향수 브랜드 과제 위 면 -->
+          <div class="page-leaf" id="leaf-2">
+            <div class="page-face page-face--front">
+              <div class="half half--bottom spread--s03" id="s03-bottom" inert>
+                <!-- 스티커 뒤로 살짝 엿보이는 작업 사진·메모(자료가 오면 바꿈) -->
+                <div class="peek peek--photo" aria-hidden="true"><span class="peek__img"></span><span class="peek__note">작업 사진<br>준비 중</span></div>
+                <div class="peek peek--memo" aria-hidden="true"><span class="peek__note">메모<br>준비 중</span></div>
+                <!-- 대표 이미지 스티커: 누르면 작업 상세 팝업 -->
+                <button class="work-sticker" type="button" data-open="work-s03" aria-haspopup="dialog">
+                  <span class="work-sticker__img">대표 이미지 준비 중</span>
+                  <span class="open-sticker" aria-hidden="true">OPEN</span>
+                  <span class="sr-only">PEEKY 작업 자세히 보기</span>
+                </button>
+              </div>
+            </div>
+            <div class="page-face page-face--back">
+              <!-- S04 향수 브랜드 과제(브랜드 이름은 희주가 정하면 바꿈) -->
+              <section class="half half--top spread--s04" id="s04-top" aria-labelledby="s04-title" inert>
+                <p class="half__label" lang="en">Project 2</p>
+                <div class="name-row">
+                  <h2 class="name-row__title" id="s04-title"><button class="brand-name" type="button" data-open="work-s04" aria-haspopup="dialog">향수 브랜드 과제</button></h2>
+                  <svg class="hand-arrow" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><path d="M150 62 C 118 80, 70 78, 26 40" /><path d="M22 66 L 24 38 L 52 32" /></svg>
+                </div>
+              </section>
+            </div>
+          </div>
+          <!-- 마지막 아래 면: S04 -->
+          <div class="page-last">
+            <div class="half half--bottom spread--s04" id="s04-bottom" inert>
+                <!-- 스티커 뒤로 살짝 엿보이는 작업 사진·메모(자료가 오면 바꿈) -->
+                <div class="peek peek--photo" aria-hidden="true"><span class="peek__img"></span><span class="peek__note">작업 사진<br>준비 중</span></div>
+                <div class="peek peek--memo" aria-hidden="true"><span class="peek__note">메모<br>준비 중</span></div>
+                <!-- 대표 이미지 스티커: 누르면 작업 상세 팝업 -->
+                <button class="work-sticker" type="button" data-open="work-s04" aria-haspopup="dialog">
+                  <span class="work-sticker__img">대표 이미지 준비 중</span>
+                  <span class="open-sticker" aria-hidden="true">OPEN</span>
+                  <span class="sr-only">향수 브랜드 과제 작업 자세히 보기</span>
+                </button>
+              </div>
+          </div>
+          <!-- 제본 링: 모든 장 위에(script.js가 S02 그림의 링을 옮겨 옴) -->
+          <svg class="rings" id="rings" viewBox="0 0 1440 1024" aria-hidden="true" focusable="false"></svg>
           <!-- 큰 사진 누르는 자리(표지가 다 열린 뒤에만 누를 수 있음) -->
           <button class="photo-hit" id="photo-hit" type="button" aria-haspopup="dialog" aria-controls="career" hidden>
             <span class="sr-only">이력 자세히 보기</span>
@@ -793,7 +854,7 @@
         </div>
 
         <p class="scroll-hint" id="scroll-hint" aria-hidden="true">Scroll</p>
-      </section>
+      </div>
     </div>
   </main>
 
@@ -811,6 +872,44 @@
       <div class="career__row"><dt>사용 도구</dt><dd class="todo">[입력 필요]</dd></div>
       <div class="career__row"><dt>연락처</dt><dd><a href="mailto:hahaheehee482@gmail.com">hahaheehee482@gmail.com</a></dd></div>
     </dl>
+  </dialog>
+
+  <!-- S03-P PEEKY 작업 상세 팝업(9칸 형식). 자료가 오면 "준비 중"을 바꿈 -->
+  <dialog class="career work" id="work-s03" aria-labelledby="work-s03-title">
+    <button class="career__close" type="button" data-close autofocus>
+      <span aria-hidden="true">×</span><span class="sr-only">닫기</span>
+    </button>
+    <h2 class="career__title" id="work-s03-title" lang="en">PEEKY</h2>
+    <div class="work__list">
+      <section class="work__row"><h3>한 줄 요약</h3><p class="todo">준비 중</p></section>
+      <section class="work__row"><h3>정보(역할·기간·도구)</h3><p class="todo">준비 중</p></section>
+      <section class="work__row"><h3>대표 이미지</h3><p class="todo">준비 중</p></section>
+      <section class="work__row"><h3>목표</h3><p class="todo">준비 중</p></section>
+      <section class="work__row"><h3>As-Is</h3><p class="todo">준비 중</p></section>
+      <section class="work__row"><h3>판단과 이유</h3><p class="todo">준비 중</p></section>
+      <section class="work__row"><h3>To-Be</h3><p class="todo">준비 중</p></section>
+      <section class="work__row"><h3>피드백</h3><p class="todo">준비 중</p></section>
+      <section class="work__row"><h3>돌아보기</h3><p class="todo">준비 중</p></section>
+    </div>
+  </dialog>
+
+  <!-- S04-P 향수 브랜드 과제 작업 상세 팝업(9칸 형식). 자료가 오면 "준비 중"을 바꿈 -->
+  <dialog class="career work" id="work-s04" aria-labelledby="work-s04-title">
+    <button class="career__close" type="button" data-close autofocus>
+      <span aria-hidden="true">×</span><span class="sr-only">닫기</span>
+    </button>
+    <h2 class="career__title" id="work-s04-title">향수 브랜드 과제</h2>
+    <div class="work__list">
+      <section class="work__row"><h3>한 줄 요약</h3><p class="todo">준비 중</p></section>
+      <section class="work__row"><h3>정보(역할·기간·도구)</h3><p class="todo">준비 중</p></section>
+      <section class="work__row"><h3>대표 이미지</h3><p class="todo">준비 중</p></section>
+      <section class="work__row"><h3>목표</h3><p class="todo">준비 중</p></section>
+      <section class="work__row"><h3>As-Is</h3><p class="todo">준비 중</p></section>
+      <section class="work__row"><h3>판단과 이유</h3><p class="todo">준비 중</p></section>
+      <section class="work__row"><h3>To-Be</h3><p class="todo">준비 중</p></section>
+      <section class="work__row"><h3>피드백</h3><p class="todo">준비 중</p></section>
+      <section class="work__row"><h3>돌아보기</h3><p class="todo">준비 중</p></section>
+    </div>
   </dialog>
 
   <script src="script.js"></script>

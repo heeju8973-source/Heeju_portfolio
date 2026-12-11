@@ -28,7 +28,7 @@ body {
 }
 
 /* 스크롤 길이 동안 무대는 화면에 고정(바탕은 그대로) */
-.track { height: 420svh; }
+.track { height: 1000svh; }  /* 표지 + 장 2번 넘김 */
 .stage {
   position: sticky;
   top: 0;
@@ -65,7 +65,7 @@ body {
 .layer--under #cu-gold-stars,
 .layer--under #cu-scorpius,
 .layer--under #cu-title { display: none; }
-.layer--under { opacity: var(--under, 1); }
+.layer--under { opacity: var(--under, 1); z-index: 25; pointer-events: none; }
 
 /* 3) 앞표지 한 장: 위 변을 축으로 회전 */
 .leaf {
@@ -125,12 +125,12 @@ body {
 }
 
 /* 큰 사진: 아래 가운데를 축으로 흔들흔들(두 장에 나뉜 사진이 같이 움직임) */
-#ab-photo-main, #ab-photo-main-shadow, #ak-photo-main, #ak-photo-main-shadow {
+#ab-photo-main, #ab-photo-main-shadow, #ak-photo-main, #ak-photo-main-shadow,
+#p1-photo-main, #p1-photo-main-shadow {
   transform-box: view-box;
   transform-origin: 845px 1010px;
   animation: sway 3.4s ease-in-out infinite alternate;
 }
-.is-photo-hover #ab-photo-main, .is-photo-hover #ak-photo-main { animation-duration: 1.2s; }
 @keyframes sway {
   from { transform: rotate(-1.6deg); }
   to { transform: rotate(1.6deg); }
@@ -145,6 +145,7 @@ body {
 /* 사진 누르는 자리 */
 .photo-hit {
   position: absolute;
+  z-index: 45;
   left: 640px;
   top: 250px;
   width: 384px;
@@ -218,7 +219,6 @@ body {
   color: var(--color-text);
   cursor: pointer;
 }
-.career__close:hover { background: rgba(31, 58, 95, 0.08); }
 .career__close:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .career__list { margin: 0; display: flex; flex-direction: column; gap: 20px; }
 .career__row { display: flex; flex-direction: column; gap: 4px; }
@@ -230,7 +230,221 @@ body {
 
 /* 움직임 줄이기: 반짝임·흔들림 끔, 표지는 회전 대신 서서히 사라짐, 글자는 제자리 */
 @media (prefers-reduced-motion: reduce) {
-  .tw, .tw--big, #ab-photo-main, #ab-photo-main-shadow, #ak-photo-main, #ak-photo-main-shadow { animation: none; }
+  .tw, .tw--big, #ab-photo-main, #ab-photo-main-shadow, #ak-photo-main, #ak-photo-main-shadow,
+  #p1-photo-main, #p1-photo-main-shadow, .work-sticker, .is-arrived .open-sticker { animation: none; }
   .rise { transform: none; }
   .career[open], .career[open]::backdrop { animation: none; }
+}
+
+/* ===== 12/11 작업 장(S03 PEEKY, S04 향수 브랜드 과제): PC·태블릿·모바일 공통 인터랙션만 =====
+   누르기(클릭·탭)·스크롤·키보드만 씀. 호버·스와이프·기울이기 같은 기기 전용 동작은 쓰지 않음.
+   장 한 장(page-leaf)은 제본선(y=512)을 축으로 넘어감. 앞면 = 이전 장 아래 면, 뒷면 = 다음 장 위 면. */
+.page-leaf, .page-last {
+  position: absolute;
+  left: 0;
+  top: 512px;
+  width: 1440px;
+  height: 460px;              /* 아래 면 종이 높이(512~972) */
+}
+.page-leaf {
+  transform-origin: 50% 0;
+  transform: rotateX(var(--angle, 0deg));
+  transform-style: preserve-3d;
+  pointer-events: none;
+  opacity: var(--pages, 0);   /* 표지가 열리기 시작하면 보임 */
+}
+.page-last { z-index: 15; pointer-events: none; opacity: var(--pages, 0); }
+.page-face {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 400px 0 400px);   /* 종이(x 400~1040)만 */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.page-face--back { transform: rotateX(180deg); }
+.page-face--front .art { top: -512px; }
+/* 넘어가는 동안 종이가 비스듬해지며 살짝 어두워짐 */
+.page-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0a1022;
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+
+/* 제본 링: 모든 장 위. 표지가 덮여 있는 동안은 제본선 아래쪽만 */
+.rings {
+  position: absolute; left: 0; top: 0; width: 1440px; height: 1024px;
+  z-index: 30; pointer-events: none; overflow: visible;
+  clip-path: inset(var(--rings-top, 512px) 0 0 0);
+}
+
+/* 위·아래 면(종이) */
+.half {
+  position: absolute;
+  left: 400px;
+  width: 640px;
+  background: #fbfbfa;
+  pointer-events: auto;
+}
+.half--top { top: 48px; height: 412px; padding: 56px 64px 0; display: flex; flex-direction: column; gap: 20px; }
+.half--bottom, .page-last .half { top: 0; height: 460px; }
+.half::before {                       /* 안쪽 종이 결(S02와 같은 회색 판) */
+  content: "";
+  position: absolute;
+  inset: 10px 16px 4px;
+  background: #ececea;
+  pointer-events: none;
+}
+.half--top::before { inset: 10px 16px 0; }
+.half > * { position: relative; }
+
+/* 장마다 포인트 색 하나: 인덱스 탭 색을 그대로 씀(Project 1 노랑, Project 2 분홍) */
+.spread--s03 { --point: #f5d27e; }
+.spread--s04 { --point: #dcaac6; }
+
+.half__label {
+  margin: 0;
+  align-self: flex-start;
+  padding: 6px 18px;
+  border-radius: 9px;
+  background: var(--point);
+  font-family: var(--font-serif-en);
+  font-weight: 600;
+  font-size: 28px;
+  color: #1c1c1c;
+}
+.spread--s04 .half__label { align-self: flex-end; }
+
+/* 브랜드 네임 + 손글씨 화살표(네임을 가리킴). 배치는 장마다 다르게 */
+.name-row { display: flex; align-items: center; gap: 12px; }
+.spread--s04 .name-row { flex-direction: row-reverse; }
+.name-row__title { margin: 0; }
+.brand-name {
+  min-height: 96px;            /* 폰(약 0.5배)에서도 44px 이상 */
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  font-family: "Abril Fatface", var(--font-serif-ko);
+  font-weight: 400;
+  font-size: 104px;
+  line-height: 1;
+  letter-spacing: 4px;
+  color: var(--color-navy);
+  cursor: pointer;
+}
+.spread--s04 .brand-name { font-family: var(--font-serif-ko); font-weight: 700; font-size: 54px; letter-spacing: 0; word-break: keep-all; text-align: right; }
+.spread--s04 .hand-arrow { width: 120px; }
+.brand-name:focus-visible,
+.work-sticker:focus-visible { outline: 8px solid var(--color-focus); outline-offset: 6px; }
+.hand-arrow {
+  flex: none;
+  width: 150px;
+  height: 84px;
+  fill: none;
+  stroke: var(--color-navy);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 엿보이는 작업 사진·메모(대표 스티커 뒤) */
+.peek {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 14px 18px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(20, 24, 32, 0.18);
+}
+.peek__img { flex: 1; background: #cfd3d8; }
+.peek__note { font-size: 18px; line-height: 1.3; color: #4a5568; }   /* 흰 종이 위 7.5:1 */
+.peek--memo {
+  justify-content: flex-end;
+  background: repeating-linear-gradient(#fffdf6 0 31px, #c9d6e8 31px 33px);
+}
+.spread--s03 .peek--memo .peek__note,
+.spread--s04 .peek--photo .peek__note { text-align: right; }
+.spread--s03 .peek--photo { left: 60px;  top: 120px; width: 210px; height: 250px; transform: rotate(-11deg); }
+.spread--s03 .peek--memo  { left: 400px; top: 150px; width: 190px; height: 230px; transform: rotate(8deg); }
+.spread--s04 .peek--photo { left: 440px; top: 104px; width: 176px; height: 240px; transform: rotate(9deg); }
+.spread--s04 .peek--memo  { left: 150px; top: 230px; width: 200px; height: 200px; transform: rotate(-7deg); }
+
+/* 대표 이미지 스티커: 흰 테두리, 살짝 기울어 천천히 흔들림 */
+.work-sticker {
+  position: absolute;
+  display: flex;
+  padding: 14px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(20, 24, 32, 0.22);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: 50% 0;
+  animation: sticker-sway 4.2s ease-in-out infinite alternate;
+}
+.spread--s03 .work-sticker { left: 170px; top: 96px; width: 300px; height: 330px; --tilt: -4deg; }
+.spread--s04 .work-sticker { left: 250px; top: 84px; width: 290px; height: 320px; --tilt: 3deg; }
+@keyframes sticker-sway {
+  from { transform: rotate(calc(var(--tilt, 0deg) - 1.2deg)); }
+  to { transform: rotate(calc(var(--tilt, 0deg) + 1.2deg)); }
+}
+.work-sticker__img {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--point);
+  font-family: var(--font-serif-ko);
+  font-size: 24px;
+  color: #1b2330;
+}
+
+/* OPEN 스티커: 모든 작업 장에 같은 모양·같은 자리(대표 스티커 오른쪽 위) */
+.open-sticker {
+  position: absolute;
+  right: -34px;
+  top: -30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  border: 7px solid #fff;
+  border-radius: 50%;
+  background: var(--color-navy);
+  box-shadow: 0 3px 8px rgba(20, 24, 32, 0.3);
+  font-family: "Abril Fatface", serif;
+  font-size: 26px;
+  letter-spacing: 2px;
+  color: #fff;                 /* 남색 위 11:1 */
+  transform: rotate(12deg);
+}
+/* 장이 펼쳐질 때 한 번만 톡 튐(계속 움직이지 않음) */
+.is-arrived .open-sticker { animation: open-pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.15s 1 both; }
+@keyframes open-pop {
+  0% { transform: rotate(12deg) scale(1); }
+  40% { transform: rotate(4deg) scale(1.25); }
+  100% { transform: rotate(12deg) scale(1); }
+}
+
+/* 작업 상세 팝업(9칸): 이력 팝업과 같은 카드 */
+/* 내용이 길어 스크롤해도 닫기 버튼은 위에 붙어 있음 */
+.work .career__close { position: sticky; top: -48px; display: block; margin: -48px -30px 0 auto; z-index: 1; background: var(--color-card); }
+.work__list { display: flex; flex-direction: column; gap: 20px; }
+.work__row { display: flex; flex-direction: column; gap: 4px; }
+.work__row h3 { margin: 0; font-weight: 700; font-size: 0.9375rem; color: var(--color-navy); }
+.work__row p { margin: 0; font-size: 1rem; line-height: 1.6; }
+.work .todo { color: #4a5568; }  /* 카드 위 5.9:1 */
+
+/* 움직임 줄이기(작업 장): 스티커 흔들림·OPEN 톡 끔. 장 넘김은 script.js가 회전 없이 바로 바꿈 */
+@media (prefers-reduced-motion: reduce) {
+  .work-sticker, .is-arrived .open-sticker { animation: none; }
 }
