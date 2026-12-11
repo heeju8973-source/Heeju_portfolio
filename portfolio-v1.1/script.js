@@ -103,7 +103,7 @@
 
   // 1) 책을 화면에 비율 그대로 맞춤(SVG 좌표 y 30~1000). 책 위 여백(y 30~86)에 직무 한 줄(REQ-01-05)
   //    가로는 책(x 384~1056)만 넣어, 폭이 좁은 화면에서 좌우 바탕을 줄이고 책을 더 크게(REQ-06-06). 탭은 아래로 튀어나옴
-  const VIEW = { x: 372, y: 30, w: 832, h: 1000 };  // 오른쪽 옆면으로 튀어나온 인덱스(~1196)까지
+  const VIEW = { x: 372, y: 30, w: 714, h: 1000 };  // 책(x 384~1056) + 종이 밖으로 살짝 나온 인덱스 끝(~1080)
   const below = document.getElementById("below");
   const job = document.getElementById("job-line");
   function fit() {
@@ -230,7 +230,7 @@
       const st = li === null ? { deg: 0, curling: false } : state[li];
       btn.hidden = st.curling;
       const y = st.deg >= 90 ? 512 - (t + 56) : 512 + t;
-      btn.style.setProperty("--y", `${y - 22}px`);
+      btn.style.setProperty("--y", `${y - 16}px`);
     });
 
     // 지금 펼쳐져 멈춘 장만 누를 수 있음(넘기는 중엔 없음)

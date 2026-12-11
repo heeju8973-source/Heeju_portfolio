@@ -281,7 +281,7 @@ body {
 .cband > .cband { top: 60px; }
 .cband__side {
   position: absolute;
-  inset: 0 236px -4px 400px;    /* 종이 + 인덱스. 띠 사이 틈이 보이지 않게 아래로 4px 겹침 */
+  inset: 0 354px -4px 400px;    /* 종이 + 인덱스. 띠 사이 틈이 보이지 않게 아래로 4px 겹침 */
   overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -294,7 +294,7 @@ body {
   content: "";
   position: absolute;
   left: 0;
-  right: 164px;                   /* 그늘은 종이(640px)에만, 옆면 인덱스 자리는 빼고 */
+  right: 46px;                    /* 그늘은 종이(640px)에만, 옆면 인덱스 자리는 빼고 */
   top: 0;
   height: var(--shade-h, 64px);   /* 띠가 겹친 4px까지 같은 그늘(script.js) */
   background: linear-gradient(rgba(10, 16, 34, var(--sa, 0)), rgba(10, 16, 34, var(--sb, 0)));
@@ -304,7 +304,7 @@ body {
 .page-face {
   position: absolute;
   inset: 0;
-  clip-path: inset(0 236px 0 400px);   /* 종이(x 400~1040) + 오른쪽 옆면 인덱스(~1204) */
+  clip-path: inset(0 354px 0 400px);   /* 종이(x 400~1040) + 종이 밖으로 나온 인덱스 끝(~1086) */
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
@@ -729,9 +729,9 @@ body {
    장 안에 붙어 있어 장을 넘기면 붙은 자리 그대로 같이 넘어감 → 넘긴 장의 인덱스는 위 장 같은 옆면에 거꾸로 붙은 자리로. */
 .itab {
   position: absolute;
-  left: 1000px;                 /* 40px은 종이 위에 붙고, 나머지는 책 바깥으로 */
+  left: 928px;                  /* 대부분 종이 안쪽에 붙이고 끝 40px만 종이 밖으로(희주 12/11: 책을 밀지 말고 인덱스를 줄여 안쪽에) */
   top: var(--t);
-  width: 196px;                 /* 덮인 표지 옆(1056~)에서도 글자가 다 보이게 */
+  width: 152px;
   height: 56px;
   z-index: 3;
   pointer-events: none;
@@ -751,15 +751,15 @@ body {
 }
 .itab__label {
   position: absolute;
-  left: 62px;
-  right: 18px;
+  left: 8px;
+  right: 40px;
   top: 0;
   bottom: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: "Nanum Pen Script", var(--font-serif-ko);
-  font-size: 34px;              /* 휴대폰 세로(약 0.48배)에서 약 16px */
+  font-size: 30px;              /* 휴대폰 세로(약 0.56배)에서 약 17px */
   line-height: 1;
   white-space: nowrap;
   color: #2a2724;
@@ -771,24 +771,24 @@ body {
 .itab--about { --t: 40px;  --c: #d8a7a2; }
 .itab--p1    { --t: 128px; --c: #e6d08f; }
 .itab--p2    { --t: 216px; --c: #b9a8cf; }
-.itab--p3    { --t: 304px; --c: #a3b8a2; width: 124px; }
+.itab--p3    { --t: 304px; --c: #a3b8a2; width: 92px; left: 988px; }
 .itab--about.itab--back { --t: 444px; }
 .itab--p1.itab--back    { --t: 356px; }
 /* 넘긴 장의 인덱스(희주 12/11 물리법칙): 장과 함께 위아래로 뒤집혀 뒷면이 보임.
    종이에 붙은 끈적한 부분은 장 아래로 숨어 안 보이고, 종이 밖으로 나온 부분만 보임.
    글씨는 앞면에 쓴 것이 필름 너머로 비쳐 위아래가 뒤집힌 채 흐리게 보임 */
-.itab--back { left: 1040px; width: 156px; }
+.itab--back { left: 1040px; width: 40px; }
 .itab--back::before { opacity: 0.86; }
-.itab--back .itab__label { left: 22px; right: 18px; transform: scaleY(-1) rotate(1.5deg); opacity: 0.38; }
+.itab--back .itab__label { display: none; }   /* 글씨는 가려진 붙은 부분에 있음 */
 
 /* 누르는 자리: 책 바깥으로 튀어나온 부분 위 */
 .tabnav__list { margin: 0; padding: 0; list-style: none; }
 .tabnav__btn {
   position: absolute;
-  left: 1056px;
+  left: 990px;
   top: 0;
-  width: 140px;
-  height: 100px;                /* 휴대폰 세로(약 0.45배)에서 44px 이상 */
+  width: 92px;                  /* 휴대폰 세로에서 약 50px */
+  height: 88px;                 /* 휴대폰 세로(약 0.56배)에서 약 49px */
   z-index: 56;
   padding: 0;
   border: 0;
