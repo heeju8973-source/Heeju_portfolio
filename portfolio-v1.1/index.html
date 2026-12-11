@@ -44,13 +44,13 @@
 <filter id="ab-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
 <filter id="ab-tiny" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.5"/></filter>
 <pattern id="ab-cloth" patternUnits="userSpaceOnUse" width="256" height="256"><image href="assets/bookcloth.jpg" width="256" height="256"/></pattern>
-<clipPath id="ab-coverClip"><rect x="384" y="86" width="672" height="900" rx="6"/></clipPath>
+<clipPath id="ab-coverClip"><rect x="384" y="86" width="672" height="900" rx="16"/></clipPath>
 <clipPath id="ab-pageClip"><rect x="416" y="110" width="608" height="858"/></clipPath>
 </defs>
 <rect id="ab-background" width="1440" height="1024" fill="#E6E6E4"/>
 <g id="ab-index-tabs-back"><g id="ab-tab-project-1"><rect x="944" y="646" width="139" height="40" rx="9" fill="#f5d27e"/><text x="1075" y="673" text-anchor="end" font-family="Cormorant Garamond, serif" font-size="22" font-weight="600" fill="#1c1c1c">Project 1</text></g><g id="ab-tab-project-2"><rect x="944" y="704" width="139" height="40" rx="9" fill="#dcaac6"/><text x="1075" y="731" text-anchor="end" font-family="Cormorant Garamond, serif" font-size="22" font-weight="600" fill="#1c1c1c">Project 2</text></g><g id="ab-tab-project-3"><rect x="944" y="762" width="139" height="40" rx="9" fill="#7f9e8c"/><text x="1075" y="789" text-anchor="end" font-family="Cormorant Garamond, serif" font-size="22" font-weight="600" fill="#1c1c1c">Project 3</text></g></g>
-<g id="ab-cover"><rect x="384" y="86" width="672" height="900" rx="6" fill="#102a52"/>
-<rect x="384" y="86" width="672" height="900" rx="6" fill="url(#ab-cloth)"/><rect x="384" y="86" width="672" height="900" rx="6" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2.2"/></g>
+<g id="ab-cover"><rect x="384" y="86" width="672" height="900" rx="16" fill="#102a52"/>
+<rect x="384" y="86" width="672" height="900" rx="16" fill="url(#ab-cloth)"/><rect x="384" y="86" width="672" height="900" rx="16" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2.2"/></g>
 <rect id="ab-page-white" x="400" y="100" width="640" height="872" fill="#fbfbfa"/>
 <g id="ab-page" clip-path="url(#ab-pageClip)">
 <rect x="416" y="110" width="608" height="858" fill="#ececea"/>
@@ -102,6 +102,9 @@
 <linearGradient id="cu-pages" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8e1cf"/><stop offset="1" stop-color="#f8f3e7"/></linearGradient>
 <linearGradient id="cu-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
 <filter id="cu-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12"/></filter>
+<!-- 책등(위 제본): 둥근 원기둥처럼 빛을 받는 천 등(희주 12/11 "책등이 뾰족함") -->
+<linearGradient id="cu-spineG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08142a"/><stop offset=".22" stop-color="#1d3561"/><stop offset=".42" stop-color="#3a5688"/><stop offset=".62" stop-color="#22396a"/><stop offset="1" stop-color="#0a1730"/></linearGradient>
+<linearGradient id="cu-spineEnds" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".04" stop-color="#000" stop-opacity="0"/><stop offset=".96" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
 <pattern id="cu-cloth" patternUnits="userSpaceOnUse" width="256" height="256"><image href="assets/bookcloth.jpg" width="256" height="256"/></pattern>
 <radialGradient id="cu-light" cx=".28" cy=".18" r="1.05"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
 <linearGradient id="cu-hinge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".35" stop-color="#000" stop-opacity=".12"/><stop offset=".55" stop-color="#fff" stop-opacity=".07"/><stop offset=".7" stop-color="#000" stop-opacity=".05"/><stop offset=".78" stop-color="#000" stop-opacity=".55"/><stop offset=".86" stop-color="#000" stop-opacity=".2"/><stop offset=".93" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -113,11 +116,12 @@
 <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .25  0 0 0 0 .17  0 0 0 0 .05  0 0 0 -1.4 .9" result="na"/><feComposite in="na" in2="SourceAlpha" operator="in" result="speck"/>
 <feMerge><feMergeNode in="ringShade"/><feMergeNode in="SourceGraphic"/><feMergeNode in="speck"/><feMergeNode in="topShade"/><feMergeNode in="botLight"/></feMerge>
 </filter>
-<clipPath id="cu-coverClip"><path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z"/></clipPath>
+<clipPath id="cu-coverClip"><path d="M398 512 H1042 Q1056 512 1056 526 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V526 Q384 512 398 512Z"/></clipPath>
 </defs>
 <rect id="cu-background" width="1440" height="1024" fill="#E6E6E4"/>
 <path d="M392 530 H1056 Q1062 530 1062 536 V968 Q1062 982 1048 982 H404 Q390 982 390 968 V536 Q390 530 396 530Z" fill="#0b1020" opacity=".3" style="filter:blur(3px)"/>
 <path id="cu-shadow" d="M400 538 H1060 Q1066 538 1066 544 V969 Q1066 985 1050 985 H410 Q394 985 394 969 V544 Q394 538 400 538Z" fill="#0b1020" opacity=".32" filter="url(#cu-blur)"/>
+<g id="cu-spine"><rect x="381" y="492" width="678" height="38" rx="18" fill="url(#cu-spineG)"/><rect x="381" y="492" width="678" height="38" rx="18" fill="url(#cu-cloth)" opacity=".35" style="mix-blend-mode:overlay"/><rect x="381" y="492" width="678" height="38" rx="18" fill="url(#cu-spineEnds)"/><rect x="381" y="492" width="678" height="38" rx="18" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="1.5"/></g>
 <path id="cu-back-cover" d="M392 520 H1052 Q1058 520 1058 526 V961 Q1058 979 1040 979 H404 Q386 979 386 961 V526 Q386 520 392 520Z" fill="url(#cu-back)"/>
 <path id="cu-page-block" d="M398 518 H1044 Q1050 518 1050 524 V958 Q1050 970 1038 970 H404 Q392 970 392 958 V524 Q392 518 398 518Z" fill="url(#cu-pages)"/>
 <path d="M408 959.8 H1036" stroke="#cdc4af" stroke-width=".5" opacity=".75"/>
@@ -125,12 +129,12 @@
 <path d="M408 962.0 H1036" stroke="#cdc4af" stroke-width=".5" opacity=".75"/>
 <path d="M408 963.1 H1036" stroke="#cdc4af" stroke-width=".5" opacity=".75"/>
 <g id="cu-front-cover">
-<path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="url(#cu-navy)"/>
-<path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="url(#cu-cloth)"/>
+<path d="M398 512 H1042 Q1056 512 1056 526 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V526 Q384 512 398 512Z" fill="url(#cu-navy)"/>
+<path d="M398 512 H1042 Q1056 512 1056 526 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V526 Q384 512 398 512Z" fill="url(#cu-cloth)"/>
 <rect x="384" y="512" width="672" height="34" fill="url(#cu-hinge)" clip-path="url(#cu-coverClip)"/>
 
-<path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="url(#cu-light)"/>
-<path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2.2"/>
+<path d="M398 512 H1042 Q1056 512 1056 526 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V526 Q384 512 398 512Z" fill="url(#cu-light)"/>
+<path d="M398 512 H1042 Q1056 512 1056 526 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V526 Q384 512 398 512Z" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2.2"/>
 <path d="M392 515 H1048 Q1053 515 1053 520 V942 Q1053 956 1039 956 H401 Q387 956 387 942 V520 Q387 515 392 515Z" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2"/>
 </g>
 <g id="cu-gold-stars" filter="url(#cu-foil)" fill="url(#cu-gold)">
@@ -448,7 +452,7 @@
 <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .25  0 0 0 0 .17  0 0 0 0 .05  0 0 0 -1.4 .9" result="na"/><feComposite in="na" in2="SourceAlpha" operator="in" result="speck"/>
 <feMerge><feMergeNode in="ringShade"/><feMergeNode in="SourceGraphic"/><feMergeNode in="speck"/><feMergeNode in="topShade"/><feMergeNode in="botLight"/></feMerge>
 </filter>
-<clipPath id="cf-coverClip"><path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z"/></clipPath>
+<clipPath id="cf-coverClip"><path d="M398 512 H1042 Q1056 512 1056 526 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V526 Q384 512 398 512Z"/></clipPath>
 </defs>
 <rect id="cf-background" width="1440" height="1024" fill="#E6E6E4"/>
 <path id="cf-shadow" d="M400 538 H1060 Q1066 538 1066 544 V969 Q1066 985 1050 985 H410 Q394 985 394 969 V544 Q394 538 400 538Z" fill="#0b1020" opacity=".32" filter="url(#cf-blur)"/>
@@ -459,12 +463,12 @@
 <path d="M408 962.0 H1036" stroke="#cdc4af" stroke-width=".5" opacity=".75"/>
 <path d="M408 963.1 H1036" stroke="#cdc4af" stroke-width=".5" opacity=".75"/>
 <g id="cf-front-cover">
-<path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="url(#cf-navy)"/>
-<path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="url(#cf-cloth)"/>
+<path d="M398 512 H1042 Q1056 512 1056 526 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V526 Q384 512 398 512Z" fill="url(#cf-navy)"/>
+<path d="M398 512 H1042 Q1056 512 1056 526 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V526 Q384 512 398 512Z" fill="url(#cf-cloth)"/>
 <rect x="384" y="512" width="672" height="34" fill="url(#cf-hinge)" clip-path="url(#cf-coverClip)"/>
 
-<path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="url(#cf-light)"/>
-<path d="M390 512 H1050 Q1056 512 1056 518 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V518 Q384 512 390 512Z" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2.2"/>
+<path d="M398 512 H1042 Q1056 512 1056 526 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V526 Q384 512 398 512Z" fill="url(#cf-light)"/>
+<path d="M398 512 H1042 Q1056 512 1056 526 V943 Q1056 959 1040 959 H400 Q384 959 384 943 V526 Q384 512 398 512Z" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2.2"/>
 <path d="M392 515 H1048 Q1053 515 1053 520 V942 Q1053 956 1039 956 H401 Q387 956 387 942 V520 Q387 515 392 515Z" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2"/>
 </g>
 <g id="cf-gold-stars" filter="url(#cf-foil)" fill="url(#cf-gold)">
@@ -771,13 +775,13 @@
 <filter id="ak-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
 <filter id="ak-tiny" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.5"/></filter>
 <pattern id="ak-cloth" patternUnits="userSpaceOnUse" width="256" height="256"><image href="assets/bookcloth.jpg" width="256" height="256"/></pattern>
-<clipPath id="ak-coverClip"><rect x="384" y="86" width="672" height="900" rx="6"/></clipPath>
+<clipPath id="ak-coverClip"><rect x="384" y="86" width="672" height="900" rx="16"/></clipPath>
 <clipPath id="ak-pageClip"><rect x="416" y="110" width="608" height="858"/></clipPath>
 </defs>
 <rect id="ak-background" width="1440" height="1024" fill="#E6E6E4"/>
 <g id="ak-index-tabs-back"><g id="ak-tab-project-1"><rect x="944" y="646" width="139" height="40" rx="9" fill="#f5d27e"/><text x="1075" y="673" text-anchor="end" font-family="Cormorant Garamond, serif" font-size="22" font-weight="600" fill="#1c1c1c">Project 1</text></g><g id="ak-tab-project-2"><rect x="944" y="704" width="139" height="40" rx="9" fill="#dcaac6"/><text x="1075" y="731" text-anchor="end" font-family="Cormorant Garamond, serif" font-size="22" font-weight="600" fill="#1c1c1c">Project 2</text></g><g id="ak-tab-project-3"><rect x="944" y="762" width="139" height="40" rx="9" fill="#7f9e8c"/><text x="1075" y="789" text-anchor="end" font-family="Cormorant Garamond, serif" font-size="22" font-weight="600" fill="#1c1c1c">Project 3</text></g></g>
-<g id="ak-cover"><rect x="384" y="86" width="672" height="900" rx="6" fill="#102a52"/>
-<rect x="384" y="86" width="672" height="900" rx="6" fill="url(#ak-cloth)"/><rect x="384" y="86" width="672" height="900" rx="6" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2.2"/></g>
+<g id="ak-cover"><rect x="384" y="86" width="672" height="900" rx="16" fill="#102a52"/>
+<rect x="384" y="86" width="672" height="900" rx="16" fill="url(#ak-cloth)"/><rect x="384" y="86" width="672" height="900" rx="16" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2.2"/></g>
 <rect id="ak-page-white" x="400" y="100" width="640" height="872" fill="#fbfbfa"/>
 <g id="ak-page" clip-path="url(#ak-pageClip)">
 <rect x="416" y="110" width="608" height="858" fill="#ececea"/>

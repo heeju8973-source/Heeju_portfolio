@@ -476,13 +476,13 @@ body {
 /* OPEN 스티커: 모든 작업 장에 같은 모양·같은 자리(대표 스티커 오른쪽 위) */
 .open-sticker {
   position: absolute;
-  right: -34px;
-  top: -30px;
+  right: -52px;
+  top: -22px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 112px;
-  height: 112px;
+  width: 156px;                /* 가로로 긴 타원(희주 12/11) */
+  height: 86px;
   border: 7px solid #fff;
   border-radius: 50%;
   background: var(--color-navy);
@@ -491,14 +491,14 @@ body {
   font-size: 26px;
   letter-spacing: 2px;
   color: #fff;                 /* 남색 위 11:1 */
-  transform: rotate(12deg);
+  transform: rotate(8deg);
 }
 /* 장이 펼쳐질 때 한 번만 톡 튐(계속 움직이지 않음) */
 .is-arrived .open-sticker { animation: open-pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.15s 1 both; }
 @keyframes open-pop {
-  0% { transform: rotate(12deg) scale(1); }
-  40% { transform: rotate(4deg) scale(1.25); }
-  100% { transform: rotate(12deg) scale(1); }
+  0% { transform: rotate(8deg) scale(1); }
+  40% { transform: rotate(2deg) scale(1.2); }
+  100% { transform: rotate(8deg) scale(1); }
 }
 
 /* 작업 상세 팝업(9칸): 이력 팝업과 같은 카드 */
