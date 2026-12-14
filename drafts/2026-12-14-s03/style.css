@@ -163,11 +163,12 @@ body {
 
 .hand-arrow {
   flex: none;
-  width: 70px;
-  height: 40px;
+  width: 72px;
+  height: 48px;
+  margin-top: -18px;           /* 네임 오른쪽 위에서 시작해 네임 쪽으로 휘어 내려옴 */
   fill: none;
   stroke: var(--color-navy);
-  stroke-width: 5;
+  stroke-width: 4.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -451,7 +452,7 @@ body {
 .book[data-narrow] .label { padding: 3px 12px; font-size: 18px; }
 .book[data-narrow] .brand-name { min-height: 56px; padding: 4px 2px; }
 .book[data-narrow] .cut { width: 38px; height: 48px; font-size: 34px; }
-.book[data-narrow] .hand-arrow { width: 54px; height: 32px; }
+.book[data-narrow] .hand-arrow { width: 54px; height: 36px; margin-top: -14px; }
 .book[data-narrow] .hand { margin-top: -6px; font-size: 20px; }
 .book[data-narrow] .keywords li { font-size: 14px; padding: 3px 11px 4px; }
 .book[data-narrow] .summary { font-size: 16px; line-height: 1.45; }
@@ -478,7 +479,7 @@ body {
 .book[data-narrow] .work-sticker { left: 26px; top: 40px; width: 196px; height: 232px; padding: 10px; }
 .book[data-narrow] .work-sticker__img { font-size: 15px; }
 .book[data-narrow] .open-sticker { right: -30px; top: -18px; width: 104px; height: 58px; border-width: 5px; font-size: 18px; }
-.book[data-narrow] .photo { left: 4px; top: 14px; width: 112px; height: 132px; padding: 6px 6px 20px; transform: rotate(-10deg); }
+.book[data-narrow] .photo { left: 4px; top: 34px; width: 112px; height: 132px; padding: 6px 6px 20px; transform: rotate(-10deg); }
 .book[data-narrow] .clip { left: 34px; top: -12px; transform: scale(0.75); }
 .book[data-narrow] .memo { left: 160px; top: 206px; width: 96px; height: 84px; transform: rotate(8deg); }
 .book[data-narrow] .photo__img .need,
