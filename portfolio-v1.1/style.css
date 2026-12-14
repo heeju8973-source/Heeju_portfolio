@@ -7,6 +7,10 @@
   --color-navy: #1f3a5f;
   --color-card: #dce4f2;        /* 팝업 카드(희주 디자인) */
   --color-focus: #1f3a5f;       /* 초점 윤곽선 남색(REQ-06-01) */
+  /* S04-P Salonnière 팝업만: 브랜드처럼 진한 녹색·올리브·크림(희주 12/14, 확정 아님) */
+  --color-s04-green: #1f3d2b;   /* 크림 위 10.4:1 */
+  --color-s04-olive: #4f5a2a;   /* 크림 위 6.5:1 */
+  --color-s04-card: #f3f0e4;
   --font-serif-en: "Cormorant Garamond", "Noto Serif KR", serif;
   --font-serif-ko: "Noto Serif KR", serif;
 }
@@ -455,6 +459,12 @@ body {
 .work__table th, .work__table td { padding: 8px 8px; border-bottom: 1px solid rgba(31, 58, 95, 0.3); text-align: left; vertical-align: top; }
 .work__table th { background: var(--color-navy); color: #fff; font-weight: 700; }
 .work__table td:first-child { width: 36%; font-weight: 700; }
+/* S04-P만 파란색 대신 브랜드 색: 팝업 안의 남색·하늘색 변수를 이 팝업에서만 바꿔 씀. 초점선은 규칙대로 남색 유지 */
+.work--s04 { --color-navy: var(--color-s04-green); --color-card: var(--color-s04-card); }
+.work--s04 .work-band, .work--s04 .work__link { border-color: var(--color-s04-olive); }
+.work--s04 .work__row .work__note { border-left-color: var(--color-s04-olive); }
+.work--s04 .work__table th { color: var(--color-s04-card); }
+.work--s04 .work__table th, .work--s04 .work__table td { border-bottom-color: rgba(79, 90, 42, 0.35); }
 
 /* 움직임 줄이기(작업 장): 스티커 흔들림·OPEN 톡 끔. 장 넘김은 script.js가 회전 없이 바로 바꿈 */
 @media (prefers-reduced-motion: reduce) {
