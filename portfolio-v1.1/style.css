@@ -460,7 +460,10 @@ body {
 .work__table th { background: var(--color-navy); color: #fff; font-weight: 700; }
 .work__table td:first-child { width: 36%; font-weight: 700; }
 /* S04-P만 파란색 대신 브랜드 색: 팝업 안의 남색·하늘색 변수를 이 팝업에서만 바꿔 씀. 초점선은 규칙대로 남색 유지 */
-.work--s04 { --color-navy: var(--color-s04-green); --color-card: var(--color-s04-card); }
+.work--s04 { --color-navy: var(--color-s04-green); --color-card: var(--color-s04-card); --color-focus: var(--color-s04-green); }
+/* 닫기 버튼이 글자 위를 덮지 않게: 오른쪽 여백을 넓혀 버튼을 글자 칸 밖(여백)에 둠. 스크롤해도 글자와 겹치지 않음 */
+.work--s04 { padding-right: 64px; }
+.work--s04 .career__close { margin-right: 0; transform: translateX(52px); }
 .work--s04 .work-band, .work--s04 .work__link { border-color: var(--color-s04-olive); }
 .work--s04 .work__row .work__note { border-left-color: var(--color-s04-olive); }
 .work--s04 .work__table th { color: var(--color-s04-card); }
