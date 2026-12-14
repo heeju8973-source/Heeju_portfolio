@@ -930,23 +930,67 @@
     <p class="work__link"><span lang="en">PEEKY</span> 웹페이지 보기 <span class="need">[입력 필요]</span></p>
   </dialog>
 
-  <!-- S04-P Salonnière 작업 상세 팝업(7칸 + 링크 줄) -->
-  <dialog class="career work" id="work-s04" aria-labelledby="work-s04-title">
+  <!-- S04-P Salonnière 작업 상세 팝업(7칸 + 링크 줄). 내용은 희주 자료(salonniere-popup.html, 12/14) 그대로 -->
+  <dialog class="career work work--s04" id="work-s04" aria-labelledby="work-s04-title">
     <button class="career__close" type="button" data-close autofocus>
       <span aria-hidden="true">×</span><span class="sr-only">닫기</span>
     </button>
     <h2 class="career__title" id="work-s04-title" lang="en">Salonnière</h2>
-    <p class="work__summary">살롱에서 티타임 상담을 받으며 그날 입을 향을 찾는 브랜드</p>
-    <dl class="work-band"><div class="work-band__item"><dt>키워드</dt><dd>친절함, 고급스러운, 오늘의 향</dd></div><div class="work-band__item"><dt>기여도</dt><dd>개인 작업</dd></div><div class="work-band__item"><dt>사용 툴</dt><dd>Claude, ChatGPT, Notion, Midjourney, Adobe Firefly</dd></div></dl>
+    <p class="work__summary">향수를 여러 병 가진 사람이 그날의 기분에 맞는 두 향을 티타임 상담으로 찾는, 백화점 VIP 라운지 옆 향수 살롱</p>
+    <dl class="work-band"><div class="work-band__item"><dt>키워드</dt><dd>티타임 상담 · 레이어링 · 하이엔드 향수</dd></div><div class="work-band__item"><dt>기여도</dt><dd>개인 작업</dd></div><div class="work-band__item"><dt>사용 툴</dt><dd>ChatGPT, Claude, Midjourney</dd></div></dl>
     <div class="work__list">
-      <section class="work__row"><h3>3. 대표 이미지</h3><p><span class="need">[입력 필요]</span></p></section>
-      <section class="work__row"><h3>4. 목표</h3><p><span class="need">[입력 필요]</span></p></section>
-      <section class="work__row"><h3>5. As-Is</h3><p><span class="need">[입력 필요]</span></p></section>
-      <section class="work__row"><h3>6. 판단과 이유</h3><p><span class="need">[입력 필요]</span></p></section>
-      <section class="work__row"><h3>7. To-Be</h3><p><span class="need">[입력 필요]</span></p></section>
+      <section class="work__row"><h3>3. 대표 이미지</h3>
+        <figure class="work__figure">
+          <img src="assets/salonniere-hero.jpg" width="1600" height="897" loading="lazy" alt="Salonnière 홈페이지 첫 화면. 저녁 램프 빛 아래 짙은 초록 살롱과 올리브 벨벳 소파 위로 금색 워드마크와 슬로건 What will you wear today?">
+        </figure>
+      </section>
+      <section class="work__row"><h3>4. 목표</h3>
+        <p>향수를 이미 여러 병 가진 고객이 '나만의 향'을 갖도록 돕는 향수 브랜드를 만들고, 그 경험을 브랜드 홈페이지로 보여 준다.</p>
+        <p class="work__note">가설: 맞춤 상담으로 함께 레이어드할 두 병을 추천하면, 나만의 향을 위해 두 병 모두 살 것이다.</p>
+      </section>
+      <section class="work__row"><h3>5. As-Is</h3>
+        <ul class="work__bullets">
+          <li>향수를 여러 병 가진 사람은 '나만의 향'을 갖고 싶어도, 한 향만 쓰면 질려서 하나로 정하기 어렵다.</li>
+          <li>향수 카페 글 79건을 보니 '나만의 향'이 된 이유는 향이 나와 맞아서(26), 남이 알아봐서(23), 오래 반복해 써서(13) 순이었다.</li>
+          <li>"시그니처가 없다"고 말한 10명 중 절반은 그날 기분·날씨·상황에 따라 향을 바꿔 쓴다고 말했다.</li>
+        </ul>
+        <p class="work__note">발견: 시그니처를 못 찾은 게 아니라, 그날 기분에 맞춰 다양하게 뿌리고 싶어서 하나로 정하지 않는 것일 수 있다.</p>
+      </section>
+      <section class="work__row"><h3 id="work-s04-why">6. 판단과 이유</h3>
+        <!-- 좁은 화면에서는 표만 옆으로 밀어서 봄(키보드로도 스크롤되게 tabindex) -->
+        <div class="work__table-wrap" tabindex="0" role="region" aria-labelledby="work-s04-why">
+          <table class="work__table">
+            <thead><tr><th scope="col">결정</th><th scope="col">이유</th><th scope="col">버린 안</th></tr></thead>
+            <tbody>
+              <tr><td>콘셉트: 유럽 살롱의 티타임 상담</td><td>고객이 편안하게 자기 취향을 말할 수 있게</td><td>향 처방전 (SF 느낌이고 명품과 거리가 있다는 의견)</td></tr>
+              <tr><td>자리: 백화점 VIP 라운지 옆</td><td>상담할 수 있는 조용한 분위기</td><td>백화점 1층 (시끄럽고 붐빔)</td></tr>
+              <tr><td>이름: <span lang="fr">Salonnière</span></td><td>가장 고급스럽고, 단어 모양이 예쁘고 우아하게 흘러감</td><td lang="fr">Grand Monde, Haute Société, L'Invitée, Comtesse</td></tr>
+              <tr><td>슬로건: <span lang="en">What will you wear today?</span></td><td>향을 '입는다'는 생각, 영어는 어디서나 읽힘</td><td>한국어 슬로건</td></tr>
+              <tr><td>색·글꼴: 짙은 초록과 금색, 흘림체 Great Vibes 워드마크와 병 라벨 같은 금색 프레임, 본문 Libre Caslon Text</td><td>향수병 라벨처럼 보이게, 세리프가 끌림</td><td>흘림체 후보 4개(Pinyon Script 등), 세리프 후보 4개(Cormorant Garamond 등)</td></tr>
+              <tr><td>홈페이지는 영어로만</td><td>브랜드 분위기를 한 언어로</td><td>한글 표기(살로니에르)와 한국어 문구</td></tr>
+              <tr><td>첫 화면 버튼: <span lang="en">Step Inside</span></td><td>영어 사이트에 맞게</td><td>향과 살롱 둘러보기</td></tr>
+              <tr><td>첫 화면 글씨 밑 그라디언트</td><td>글씨가 배경과 섞여 안 보임 → 모든 글자 대비 AAA</td><td>그라디언트 없는 첫 시안</td></tr>
+              <tr><td>향 12종, 자연·과일·가죽·날씨 4계열, 모두 아주 옅은 금속성 바탕</td><td>달콤하거나 느끼하지 않고 부자들이 뿌릴 것 같은 향</td><td>기존 향수와 이름이 겹치는 후보(Velours 등)</td></tr>
+              <tr><td>100ml ₩500,000, 두 병 세트 10% 할인</td><td>겔랑 프리미엄 라인과 비슷한 가격대, 세트는 조금 다르게</td><td>할인 5%·15%</td></tr>
+              <tr><td>라벨: 이름·조합·상담 날짜</td><td>그날의 상담을 기억하게</td><td>병 번호</td></tr>
+              <tr><td>상담 이미지 IV·VI 다시 만듦</td><td>고급스럽지 않음, 뚜껑이 기준 병과 다름</td><td>첫 시안 이미지</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="work__row"><h3>7. To-Be</h3>
+        <p>한 페이지로 이어지는 브랜드 홈페이지.</p>
+        <ol class="work__bullets">
+          <li>첫 화면</li>
+          <li><span lang="en">The Salon</span> (살롱 공간)</li>
+          <li>상담 7단계: 맞이, 오늘의 향, 대화, 블라인드 시향, 부채 시향, 포장, 배웅 (누르면 단계별 상세)</li>
+          <li><span lang="en">Visit the Salon</span>: 약 20분 상담, 예약 화면과 전화 문의</li>
+        </ol>
+        <p><span class="need">[입력 필요] 검증 결과 (두 병을 모두 사는지는 아직 확인하지 않음)</span></p>
+      </section>
     </div>
-    <!-- 브랜드 웹페이지가 생기면: <a href="주소" target="_blank" rel="noopener">Salonnière 웹페이지 보기<span class="sr-only">(새 탭)</span></a> -->
-    <p class="work__link"><span lang="en">Salonnière</span> 웹페이지 보기 <span class="need">[입력 필요]</span></p>
+    <!-- 공개 주소가 생기면: <a href="주소" target="_blank" rel="noopener">Salonnière 웹페이지 보기<span class="sr-only">(새 탭)</span></a> -->
+    <p class="work__link"><span lang="en">Salonnière</span> 웹페이지 보기 <span class="need">[입력 필요] 공개 주소</span></p>
   </dialog>
 
   <script src="script.js"></script>
