@@ -31,6 +31,7 @@ description: "희주 포트폴리오 사이트의 지금까지 결정 사항과 
 - GitHub 로그인은 처음 올릴(push) 때 희주가 직접 한다.
 - 편집기: Google Antigravity(이 폴더 .agents/rules/를 자동으로 읽음), VS Code(맨 위 CLAUDE.md·AGENTS.md가 이 두 파일을 가리킴).
 - Claude가 올린 변경은 PR로 온다. PR이 병합된 뒤 PC에서 pull해야 최신 파일이 된다. PC에서 고치기 전에도 먼저 pull한다.
+- 12/14 희주: 앞으로 VS Code의 AI로 고친다. 고칠 때마다 한 줄 설명으로 커밋·push해서 기록을 남긴다(규칙 파일 "기록 남기기"). 되돌리는 방법과 되돌아올 지점은 rollback-guide.md.
 - 피그마 MCP는 한 달 사용 횟수 제한이 있어 되도록 쓰지 않는다(희주 결정).
 
 ## 4. 확정된 것
