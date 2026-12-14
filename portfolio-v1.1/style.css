@@ -443,6 +443,18 @@ body {
 .work__row { display: flex; flex-direction: column; gap: 4px; }
 .work__row h3 { margin: 0; font-weight: 700; font-size: 0.9375rem; color: var(--color-navy); }
 .work__row p { margin: 0; font-size: 1rem; line-height: 1.6; }
+/* S04-P Salonnière 작업 상세: 대표 이미지·강조 메모·목록·판단 표(12/14, 기존 팝업 색 변수만 씀) */
+.work__figure { margin: 4px 0 0; }
+.work__figure img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.work__row .work__note { margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--color-navy); font-size: 0.9375rem; }
+.work__bullets { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; font-size: 1rem; line-height: 1.6; }
+.work__row .work__bullets + p { margin-top: 8px; }
+.work__table-wrap { overflow-x: auto; overscroll-behavior-x: contain; }
+.work__table-wrap:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.work__table { width: 100%; min-width: 30em; border-collapse: collapse; font-size: 0.875rem; line-height: 1.55; }
+.work__table th, .work__table td { padding: 8px 8px; border-bottom: 1px solid rgba(31, 58, 95, 0.3); text-align: left; vertical-align: top; }
+.work__table th { background: var(--color-navy); color: #fff; font-weight: 700; }
+.work__table td:first-child { width: 36%; font-weight: 700; }
 
 /* 움직임 줄이기(작업 장): 스티커 흔들림·OPEN 톡 끔. 장 넘김은 script.js가 회전 없이 바로 바꿈 */
 @media (prefers-reduced-motion: reduce) {
@@ -615,16 +627,3 @@ body {
   cursor: pointer;
 }
 .cover-hit:focus-visible { outline: 8px solid var(--color-focus); outline-offset: 6px; }
-
-/* S04-P Salonnière 작업 상세: 대표 이미지·강조 메모·목록·판단 표(12/14, 기존 팝업 색 변수만 씀) */
-.work__figure { margin: 4px 0 0; }
-.work__figure img { display: block; width: 100%; height: auto; border-radius: 12px; }
-.work__row .work__note { margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--color-navy); font-size: 0.9375rem; }
-.work__bullets { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; font-size: 1rem; line-height: 1.6; }
-.work__row .work__bullets + p { margin-top: 8px; }
-.work__table-wrap { overflow-x: auto; overscroll-behavior-x: contain; }
-.work__table-wrap:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
-.work__table { width: 100%; min-width: 30em; border-collapse: collapse; font-size: 0.875rem; line-height: 1.55; }
-.work__table th, .work__table td { padding: 8px 8px; border-bottom: 1px solid rgba(31, 58, 95, 0.3); text-align: left; vertical-align: top; }
-.work__table th { background: var(--color-navy); color: #fff; font-weight: 700; }
-.work__table td:first-child { width: 36%; font-weight: 700; }
