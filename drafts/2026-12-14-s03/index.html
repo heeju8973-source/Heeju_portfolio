@@ -82,9 +82,14 @@
   </main>
 
   <script>
-    /* 책 비율 유지: 640×872 좌표를 화면 폭에 맞춰 같은 비율로 맞춤(사이트 본 파일과 같은 방식) */
+    /* 책 비율 유지(640:872). 넓은 화면은 640 좌표를 통째로 맞추고,
+       책 폭이 548px보다 좁으면(영수증 14px 글자가 12px 아래로 작아지는 폭) 420 좌표의 좁은 배치로 바꿔 글자를 키움 */
     const book = document.querySelector('[data-book]');
-    const fit = () => book.style.setProperty('--s', book.clientWidth / 640);
+    const fit = () => {
+      const narrow = book.clientWidth < 548;
+      book.toggleAttribute('data-narrow', narrow);
+      book.style.setProperty('--s', book.clientWidth / (narrow ? 420 : 640));
+    };
     new ResizeObserver(fit).observe(book);
     fit();
   </script>

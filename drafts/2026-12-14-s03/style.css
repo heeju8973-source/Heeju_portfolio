@@ -440,6 +440,53 @@ body {
   line-height: 1.5;
 }
 
+/* ===== 좁은 화면(책 폭 548px 미만, 약 600px 이하 화면) =====
+   책 비율은 같고(420×572 = 640:872), 안쪽 조각만 재배치. 영수증은 아래 면으로,
+   과정 사진·메모는 대표 스티커 뒤로 살짝 엿보이게, 컬러칩·체크무늬 조각은 뺌(자리 부족) */
+.book[data-narrow] .book__inner { width: 420px; height: 572px; }
+.book[data-narrow] .face { width: 420px; }
+.book[data-narrow] .face--top { height: 270px; padding: 18px 22px 0; }
+.book[data-narrow] .face--bottom { top: 270px; height: 302px; }
+.book[data-narrow] .top-col { gap: 8px; }
+.book[data-narrow] .label { padding: 3px 12px; font-size: 18px; }
+.book[data-narrow] .brand-name { min-height: 56px; padding: 4px 2px; }
+.book[data-narrow] .cut { width: 38px; height: 48px; font-size: 34px; }
+.book[data-narrow] .hand-arrow { width: 54px; height: 32px; }
+.book[data-narrow] .hand { margin-top: -6px; font-size: 20px; }
+.book[data-narrow] .keywords li { font-size: 14px; padding: 3px 11px 4px; }
+.book[data-narrow] .summary { font-size: 16px; line-height: 1.45; }
+/* 영수증: 아래 면 오른쪽 */
+/* 영수증은 위 면 안의 요소라 위 면을 아래 면보다 앞에 둠(위 면 종이는 270px까지라 아래 면을 가리지 않음) */
+.book[data-narrow] .face--top { z-index: 2; }
+.book[data-narrow] .receipt {
+  position: absolute;
+  left: 236px;
+  top: 280px;              /* 아래 면 맨 위(270) + 10 */
+  width: 172px;
+  margin: 0;
+  padding: 16px 12px 18px;
+  gap: 6px;
+}
+.book[data-narrow] .receipt__head { font-size: 17px; letter-spacing: 3px; padding-bottom: 6px; }
+.book[data-narrow] .receipt__head span { display: none; }   /* 좁은 화면: 작은 부제(S03 · PROJECT 1)만 뺌 */
+.book[data-narrow] .receipt__list { gap: 5px; }
+.book[data-narrow] .receipt__row dt { font-size: 14px; }
+.book[data-narrow] .receipt__row dd { font-size: 14px; line-height: 1.35; }
+.book[data-narrow] .barcode { height: 22px; padding-top: 5px; }
+.book[data-narrow] .tape--receipt { left: 46px; width: 64px; height: 20px; }
+.book[data-narrow] .block { left: 18px; top: 24px; width: 214px; height: 278px; border-radius: 107px 107px 0 0; }
+.book[data-narrow] .work-sticker { left: 26px; top: 40px; width: 196px; height: 232px; padding: 10px; }
+.book[data-narrow] .work-sticker__img { font-size: 15px; }
+.book[data-narrow] .open-sticker { right: -30px; top: -18px; width: 104px; height: 58px; border-width: 5px; font-size: 18px; }
+.book[data-narrow] .photo { left: 4px; top: 14px; width: 112px; height: 132px; padding: 6px 6px 20px; transform: rotate(-10deg); }
+.book[data-narrow] .clip { left: 34px; top: -12px; transform: scale(0.75); }
+.book[data-narrow] .memo { left: 160px; top: 206px; width: 96px; height: 84px; transform: rotate(8deg); }
+.book[data-narrow] .photo__img .need,
+.book[data-narrow] .memo__note { visibility: hidden; }
+.book[data-narrow] .tape--dot { left: 22px; width: 60px; }
+.book[data-narrow] .chip,
+.book[data-narrow] .checker { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   .work-sticker { animation: none; }
 }
