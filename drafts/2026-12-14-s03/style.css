@@ -1,0 +1,390 @@
+/* S03 PEEKY 장 다꾸 시안 (2026-12-14). 참고: 희주 참고 사진 8장(진짜 물건 조각, 종이 겹침, 주제색 하나)
+   바탕·종이·글씨체는 PR 4(병합 전) 기준. 색은 모두 임시(희주 12/11). */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --paper-grain: url("assets/paper.jpg");
+  --color-bg: #e6e6e4;          /* 책상: 라이트 그레이(희주 결정) */
+  --color-paper: #f8f4ea;       /* 크림 속지 */
+  --color-text: #1b2330;
+  --color-muted: #4a5568;
+  --color-navy: #1f3a5f;
+  --color-focus: #1f3a5f;
+  --color-kraft: #d8c3a0;       /* 시안에서 새로 쓴 중립색: 크라프트지(임시) */
+  --point: #f5d27e;             /* PEEKY 주제색(임시, Project 1 탭 색). 바꾸려면 이 한 줄 */
+  --tape: rgba(244, 236, 214, 0.78);   /* 반투명 마스킹테이프 */
+  --font-serif-en: "Cormorant Garamond", "Noto Serif KR", serif;
+  --font-serif-ko: "Noto Serif KR", serif;
+  --font-hand: "Gaegu", cursive;
+  --font-type: "Courier Prime", "Noto Serif KR", monospace;   /* 영수증 타자 글씨(시안에서 새로 씀) */
+}
+
+html, body { margin: 0; }
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-serif-ko);
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.draft-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 16px 8px;
+  text-align: center;
+}
+.draft-head__title { margin: 0; font-size: 1.125rem; }
+.draft-head__note { margin: 0; font-size: 0.875rem; color: var(--color-muted); }
+
+.desk {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0 48px;
+}
+
+/* 책: 위 면 412 + 아래 면 460 = 640×872 좌표. 폭에 맞춰 통째로 같은 비율(사이트와 같은 방식) */
+.book {
+  width: min(640px, 92vw);
+  aspect-ratio: 640 / 872;
+  position: relative;
+}
+.book__inner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 640px;
+  height: 872px;
+  transform-origin: 0 0;
+  transform: scale(var(--s, 1));
+}
+
+/* 종이 */
+.face {
+  position: absolute;
+  left: 0;
+  width: 640px;
+  background: var(--paper-grain), var(--color-paper);
+  background-size: 256px, auto;
+  background-blend-mode: multiply;
+}
+.face--top {
+  top: 0;
+  height: 412px;
+  border-radius: 4px 6px 2px 3px;
+  padding: 30px 44px 0 52px;
+  display: flex;
+  gap: 18px;
+}
+.face--bottom {
+  top: 412px;
+  height: 460px;
+  border-radius: 2px 3px 7px 5px;
+  box-shadow: 0 2px 3px rgba(40, 36, 30, 0.10), 0 8px 18px rgba(40, 36, 30, 0.08);
+}
+/* 제본부 그늘: 접히는 선 양쪽 */
+.face--top::after, .face--bottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 36px;
+  pointer-events: none;
+}
+.face--top::after { bottom: 0; background: linear-gradient(rgba(60, 50, 36, 0), rgba(60, 50, 36, 0.12)); }
+.face--bottom::after { top: 0; background: linear-gradient(rgba(60, 50, 36, 0.14), rgba(60, 50, 36, 0)); }
+
+/* ===== 위 면 ===== */
+.top-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.label {
+  margin: 0;
+  align-self: flex-start;
+  padding: 5px 16px;
+  border-radius: 9px;
+  background: var(--point);
+  box-shadow: 0 1px 2px rgba(40, 36, 30, 0.12);
+  font-family: var(--font-serif-en);
+  font-weight: 600;
+  font-size: 22px;
+  color: #1c1c1c;
+}
+
+.name-row { display: flex; align-items: center; gap: 8px; }
+.name-row__title { margin: 0; }
+/* 브랜드 네임: 오려 붙인 글자(랜섬 글자는 이 한 단어에만) */
+.brand-name {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 96px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+.cut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 64px;
+  font-family: "Abril Fatface", serif;
+  font-size: 46px;
+  line-height: 1;
+  color: var(--color-navy);
+  background: var(--paper-grain) 0 0 / 256px, #fff;
+  background-blend-mode: multiply;
+  box-shadow: 0 1px 2px rgba(40, 36, 30, 0.22);
+}
+.cut--1 { transform: rotate(-6deg); background-color: var(--point); }
+.cut--2 { transform: rotate(4deg) translateY(4px); }
+.cut--3 { transform: rotate(-2deg); background-color: var(--color-kraft); }
+.cut--4 { transform: rotate(5deg) translateY(-3px); background-color: var(--color-navy); color: #fff; }
+.cut--5 { transform: rotate(-4deg) translateY(2px); }
+.brand-name:focus-visible,
+.work-sticker:focus-visible { outline: 6px solid var(--color-focus); outline-offset: 6px; }
+
+.hand-arrow {
+  flex: none;
+  width: 70px;
+  height: 40px;
+  fill: none;
+  stroke: var(--color-navy);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* 손글씨는 짧은 한 줄에만 */
+.hand {
+  margin: -4px 0 0 6px;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--color-navy);
+  transform: rotate(-2deg);
+}
+
+.keywords { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.keywords li {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(40, 36, 30, 0.14), 0 3px 8px rgba(40, 36, 30, 0.08);
+  font-size: 16px;
+}
+.summary { margin: 0; font-size: 17px; line-height: 1.5; word-break: keep-all; }
+
+/* 영수증 카드: 기여도·분류·툴. 아래는 영수증처럼 톱니 모양으로 뜯김 */
+.receipt {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  width: 196px;
+  margin-top: 8px;
+  padding: 22px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--paper-grain) 0 0 / 256px, #fffdf8;
+  background-blend-mode: multiply;
+  filter: drop-shadow(0 2px 3px rgba(40, 36, 30, 0.18));
+  transform: rotate(3deg);
+  clip-path: polygon(0 0, 100% 0, 100% 97%, 95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%, 70% 97%, 65% 100%, 60% 97%, 55% 100%, 50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%, 20% 97%, 15% 100%, 10% 97%, 5% 100%, 0 97%);
+  font-family: var(--font-type);
+}
+.receipt__head {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed var(--color-muted);
+  text-align: center;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 4px;
+}
+.receipt__head span { font-weight: 400; font-size: 12px; letter-spacing: 1px; color: var(--color-muted); }
+.receipt__list { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.receipt__row { display: flex; flex-direction: column; gap: 1px; }
+.receipt__row dt { font-family: var(--font-serif-ko); font-weight: 700; font-size: 13px; color: var(--color-navy); }
+.receipt__row dd { margin: 0; font-family: var(--font-serif-ko); font-size: 14px; line-height: 1.4; word-break: keep-all; }
+.barcode {
+  display: block;
+  height: 34px;
+  margin-top: 2px;
+  border-top: 2px dashed var(--color-muted);
+  padding-top: 8px;
+  background:
+    repeating-linear-gradient(90deg,
+      #1b2330 0 2px, transparent 2px 4px, #1b2330 4px 5px, transparent 5px 8px,
+      #1b2330 8px 11px, transparent 11px 12px, #1b2330 12px 13px, transparent 13px 16px) content-box;
+}
+
+/* 반투명 마스킹테이프(공통) */
+.tape {
+  position: absolute;
+  z-index: 2;
+  width: 78px;
+  height: 24px;
+  background: var(--tape);
+  box-shadow: 0 1px 1px rgba(40, 36, 30, 0.08);
+  clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 48%);
+}
+.tape--receipt { left: 58px; top: -8px; transform: rotate(-4deg); }
+
+/* ===== 아래 면 ===== */
+.face--bottom > * { position: absolute; }
+
+/* 찢은 색종이: 대표 스티커 뒤 주제색 */
+.torn {
+  left: 36px;
+  top: 150px;
+  width: 330px;
+  height: 250px;
+  background: var(--paper-grain) 0 0 / 256px, var(--point);
+  background-blend-mode: multiply;
+  transform: rotate(-6deg);
+  clip-path: polygon(0.0% 0.7%, 4.5% 0.3%, 9.1% 1.4%, 13.6% 0.2%, 18.2% 1.2%, 22.7% 0.8%, 27.3% 0.1%, 31.8% 1.1%, 36.4% 0.1%, 40.9% 1.0%, 45.5% 0.2%, 50.0% 0.2%, 54.5% 0.9%, 59.1% 1.8%, 63.6% 0.3%, 68.2% 0.5%, 72.7% 1.4%, 77.3% 2.1%, 81.8% 1.3%, 86.4% 0.9%, 90.9% 2.1%, 95.5% 0.1%, 100.0% 1.9%, 99.2% 30%, 100% 62%, 100.0% 98.7%, 95.5% 99.5%, 90.9% 98.5%, 86.4% 98.3%, 81.8% 99.3%, 77.3% 99.0%, 72.7% 98.7%, 68.2% 99.3%, 63.6% 99.1%, 59.1% 98.5%, 54.5% 99.5%, 50.0% 99.9%, 45.5% 99.9%, 40.9% 98.8%, 36.4% 99.2%, 31.8% 98.6%, 27.3% 98.7%, 22.7% 99.6%, 18.2% 98.2%, 13.6% 99.3%, 9.1% 99.7%, 4.5% 99.7%, 0.0% 99.4%, 0.8% 55%);
+}
+
+/* 컬러칩(팬톤 칩 모양) */
+.chip {
+  left: 34px;
+  top: 40px;
+  z-index: 1;
+  width: 104px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 6px 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(40, 36, 30, 0.18), 0 4px 10px rgba(40, 36, 30, 0.08);
+  transform: rotate(-8deg);
+}
+.chip__swatch { display: block; height: 76px; background: var(--point); }
+.chip__text {
+  margin: 6px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-type);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+.chip__text .need { font-family: var(--font-serif-ko); font-weight: 500; font-size: 11px; padding: 0 4px; }
+
+/* 모서리 테이프로 붙인 과정 사진 */
+.photo {
+  left: 404px;
+  top: 52px;
+  width: 196px;
+  height: 236px;
+  display: flex;
+  padding: 10px 10px 34px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(40, 36, 30, 0.16), 0 6px 14px rgba(40, 36, 30, 0.08);
+  transform: rotate(7deg);
+}
+.photo__img {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e4e1da;
+}
+.tape--corner-l { left: -26px; top: 2px; transform: rotate(-42deg); }
+.tape--corner-r { right: -26px; bottom: 4px; transform: rotate(-40deg); }
+
+/* 줄 메모(문구는 희주가 적을 때까지 [입력 필요]) */
+.memo {
+  left: 430px;
+  top: 300px;
+  width: 170px;
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px 14px;
+  background: repeating-linear-gradient(#fffdf6 0 27px, #c9d6e8 27px 29px);
+  box-shadow: 0 1px 3px rgba(40, 36, 30, 0.14);
+  transform: rotate(-5deg);
+}
+.memo__note { margin: 0; font-size: 14px; }
+
+/* 대표 이미지 스티커: 이 장의 주인공. 가장 크게, 맨 앞 */
+.work-sticker {
+  left: 132px;
+  top: 56px;
+  z-index: 3;
+  width: 290px;
+  height: 330px;
+  display: flex;
+  padding: 14px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(40, 36, 30, 0.16), 0 10px 24px rgba(40, 36, 30, 0.14);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transform: rotate(var(--tilt, -3deg));
+  transform-origin: 50% 0;
+  animation: sticker-sway 4.2s ease-in-out infinite alternate;
+}
+@keyframes sticker-sway {
+  from { transform: rotate(calc(var(--tilt, -3deg) - 1.2deg)); }
+  to { transform: rotate(calc(var(--tilt, -3deg) + 1.2deg)); }
+}
+.work-sticker__img {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #f1ece0;
+  font-size: 18px;
+}
+.open-sticker {
+  position: absolute;
+  right: -52px;
+  top: -22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 156px;
+  height: 86px;
+  border: 7px solid #fff;
+  border-radius: 50%;
+  background: var(--color-navy);
+  box-shadow: 0 3px 8px rgba(20, 24, 32, 0.3);
+  font-family: "Abril Fatface", serif;
+  font-size: 26px;
+  letter-spacing: 2px;
+  color: #fff;
+  transform: rotate(8deg);
+}
+
+/* 빈 칸 표시 */
+.need {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 2px dashed var(--color-muted);
+  border-radius: 6px;
+  color: var(--color-muted);
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-sticker { animation: none; }
+}

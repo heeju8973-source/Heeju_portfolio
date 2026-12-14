@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>S03 PEEKY 장 다꾸 시안 (2026-12-14)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Gaegu:wght@700&family=Cormorant+Garamond:wght@600&family=Courier+Prime:wght@400;700&family=Noto+Serif+KR:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 시안 전용 페이지: 사이트 본 파일(portfolio-v1.1)과 따로. S03 위·아래 면을 펼친 상태로만 보여 줌 -->
+  <header class="draft-head">
+    <h1 class="draft-head__title">S03 PEEKY 장 다꾸 시안</h1>
+    <p class="draft-head__note">2026-12-14 시안. 사이트에는 아직 반영하지 않았습니다. 점선 상자는 자료가 들어갈 자리입니다.</p>
+  </header>
+
+  <main class="desk">
+    <div class="book" data-book>
+      <div class="book__inner">
+
+        <!-- S03 위 면: 제목·요약·정보(영수증 카드) -->
+        <section class="face face--top" aria-labelledby="s03-title">
+          <div class="top-col">
+            <p class="label" lang="en">Project 1</p>
+            <div class="name-row">
+              <h2 class="name-row__title" id="s03-title">
+                <button class="brand-name" type="button" aria-haspopup="dialog" lang="en" aria-label="PEEKY 작업 상세 열기">
+                  <span class="cut cut--1" aria-hidden="true">P</span><span class="cut cut--2" aria-hidden="true">E</span><span class="cut cut--3" aria-hidden="true">E</span><span class="cut cut--4" aria-hidden="true">K</span><span class="cut cut--5" aria-hidden="true">Y</span>
+                </button>
+              </h2>
+              <svg class="hand-arrow" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><path d="M10 62 C 42 80, 90 78, 134 40" /><path d="M108 32 L 136 38 L 138 66" /></svg>
+            </div>
+            <p class="hand" lang="en">Peek-a-boo, it's me!</p>
+            <ul class="keywords" aria-label="핵심 키워드"><li>레트로</li><li>노스텔지아</li><li>Y2K</li></ul>
+            <p class="summary">즉석카메라·플립폰·MP3 같은 2000–2010년대 기기 모양을 화장품으로 옮긴 Y2K 감성 메이크업 브랜드</p>
+          </div>
+
+          <!-- 정보 띠를 영수증 모양 카드로(반듯한 글씨) -->
+          <div class="receipt">
+            <span class="tape tape--receipt" aria-hidden="true"></span>
+            <p class="receipt__head" lang="en">PEEKY<span>S03 · PROJECT 1</span></p>
+            <dl class="receipt__list">
+              <div class="receipt__row"><dt>기여도</dt><dd>개인 작업</dd></div>
+              <div class="receipt__row"><dt>분류</dt><dd>BX, 제품(용기) 디자인</dd></div>
+              <div class="receipt__row"><dt>사용 툴</dt><dd>Rhino, KeyShot, Adobe Illustrator, Figma, ChatGPT, Midjourney, Claude</dd></div>
+            </dl>
+            <span class="barcode" aria-hidden="true"></span>
+          </div>
+        </section>
+
+        <!-- S03 아래 면: 주인공(대표 스티커) + 뒤로 겹친 종이 조각 -->
+        <div class="face face--bottom">
+          <span class="torn" aria-hidden="true"></span>
+
+          <div class="chip">
+            <span class="chip__swatch" aria-hidden="true"></span>
+            <p class="chip__text"><span lang="en">PEEKY COLOR</span><span class="need">[입력 필요]</span></p>
+          </div>
+
+          <div class="photo">
+            <span class="tape tape--corner-l" aria-hidden="true"></span>
+            <span class="tape tape--corner-r" aria-hidden="true"></span>
+            <span class="photo__img"><span class="need">과정 사진 [입력 필요]</span></span>
+          </div>
+
+          <div class="memo"><p class="memo__note"><span class="sr-only">메모: </span><span class="need">[입력 필요]</span></p></div>
+
+          <button class="work-sticker" type="button" aria-haspopup="dialog">
+            <span class="work-sticker__img"><span class="need">대표 이미지 [입력 필요]</span></span>
+            <span class="open-sticker" aria-hidden="true">OPEN</span>
+            <span class="sr-only">PEEKY 대표 이미지, 누르면 작업 상세가 열립니다</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /* 책 비율 유지: 640×872 좌표를 화면 폭에 맞춰 같은 비율로 맞춤(사이트 본 파일과 같은 방식) */
+    const book = document.querySelector('[data-book]');
+    const fit = () => book.style.setProperty('--s', book.clientWidth / 640);
+    new ResizeObserver(fit).observe(book);
+    fit();
+  </script>
+</body>
+</html>
